@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<header th:fragment="header" class="header">
+	<div style="display:flex; align-items:center; gap:12px;">
+			    <img src="/images/astu_logo.png" alt="ASTU Logo" class="astu-logo">
+			    <div class="header-text">
+			        <h2>ASSAM SCIENCE AND TECHNOLOGY UNIVERSITY</h2>
+			        <p class="sub-text">
+			            A State University of Government of Assam constituted by
+			            "Assam Science and Technology University Act, 2009"
+			        </p>
+			    </div>
+			</div>
+
+    <nav class="nav">
+        <a th:href="@{/}">Home</a>
+		<a th:href="@{/register}" class="btn-register">Registration</a>
+		<a th:href="@{/login}" class="btn-login">Login</a>
+        <a th:href="@{/about}">About</a>
+        <a th:href="@{/contact}">Contact</a>
+        
+    </nav>
+</header>
+
+</body>
+</html>

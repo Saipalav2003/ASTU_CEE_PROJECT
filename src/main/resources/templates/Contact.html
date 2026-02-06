@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<title>Contact Us | ASTU</title>
+	<link rel="icon" type="image/png" href="/images/favicon.png">
+
+	<!-- Global CSS -->
+	<link rel="stylesheet" th:href="@{/css/style.css}">
+
+	<style>
+		/* ===== BASE ===== */
+		body {
+			margin: 0;
+			font-family: 'Segoe UI', Arial, sans-serif;
+			background-color: #f4f6f8;
+			color: #2c3e50;
+		}
+
+		a {
+			text-decoration: none;
+		}
+
+		/* ================= HEADER ================= */
+		.header {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			padding: 8px 60px;
+			background: #1f3c58;
+			color: white;
+			box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+			animation: headerSlide 0.8s ease-out;
+		}
+
+		.astu-logo {
+			height: 45px;
+			padding: 6px;
+			background: white;
+			border-radius: 50%;
+		}
+
+		.header img {
+			height: 45px;
+			width: auto;
+		}
+
+
+		.header-text h2 {
+			margin: 0;
+			font-size: 20px;
+			line-height: 1.2;
+		}
+
+		.sub-text {
+			margin-top: 6px;
+			/* 👈 HE MAIN CHANGE */
+			font-size: 13px;
+			opacity: 0.9;
+		}
+
+
+		.logo {
+			font-size: 20px;
+			font-weight: 600;
+			display: flex;
+			align-items: center;
+			gap: 6px;
+		}
+
+		.nav {
+			display: flex;
+			align-items: center;
+			gap: 24px;
+		}
+
+		/* CLEAN NAV – NO UNDERLINE */
+		.nav a {
+			color: white;
+			font-size: 14px;
+			opacity: 0.85;
+			transition: opacity 0.3s ease;
+		}
+
+		.nav a:hover {
+			opacity: 1;
+		}
+
+		.btn-login {
+			padding: 7px 18px;
+			background: #f1c40f;
+			border-radius: 20px;
+			color: #2c3e50;
+			font-weight: 600;
+		}
+
+		.btn-login:hover {
+			transform: translateY(-3px);
+			box-shadow: 0 8px 20px rgba(241, 196, 15, 0.35);
+		}
+
+		.btn-register {
+			padding: 7px 18px;
+			background: #f1c40f;
+			border-radius: 20px;
+			color: #2c3e50;
+			font-weight: 600;
+		}
+
+		.btn-register:hover {
+			transform: translateY(-3px);
+			box-shadow: 0 8px 20px rgba(241, 196, 15, 0.35);
+		}
+
+
+		@keyframes headerSlide {
+		    from {
+		        opacity: 0;
+		        transform: translateY(-15px);
+		    }
+		    to {
+		        opacity: 1;
+		        transform: translateY(0);
+		    }
+		}
+
+
+		/* ===== PAGE SECTION ===== */
+		.page-section {
+			padding: 45px 80px 30px;
+			background: #f4f6f8;
+		}
+
+		.page-section h2 {
+			text-align: center;
+			font-size: 28px;
+			color: #1f3c58;
+			margin-bottom: 8px;
+		}
+
+		.page-desc {
+			text-align: center;
+			color: #555;
+			max-width: 600px;
+			margin: 0 auto 35px;
+			font-size: 15px;
+		}
+		
+		@keyframes fadeUp {
+					from {
+						opacity: 0;
+						transform: translateY(15px);
+					}
+
+					to {
+						opacity: 1;
+						transform: translateY(0);
+					}
+				}
+
+		/* ===== CONTACT BOX ===== */
+		.contact-container {
+			display: flex;
+			justify-content: center;
+		}
+
+		.contact-box {
+			background: white;
+			max-width: 520px;
+			width: 100%;
+			padding: 28px 34px;
+			border-radius: 14px;
+			box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+			animation: fadeUp 0.6s ease;
+		}
+
+		.contact-box p {
+			font-size: 15px;
+			margin: 14px 0;
+			display: flex;
+			align-items: center;
+			gap: 12px;
+		}
+
+		.contact-box strong {
+			color: #1f3c58;
+			min-width: 120px;
+		}
+
+		@keyframes fadeUp {
+			from {
+				opacity: 0;
+				transform: translateY(15px);
+			}
+
+			to {
+				opacity: 1;
+				transform: translateY(0);
+			}
+		}
+
+		/* ================= SMALL FOOTER ================= */
+		.footer {
+			background: #1f3c58;
+			color: #cfd8dc;
+			font-size: 12px;
+		}
+
+		.footer-container {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			padding: 12px 50px;
+			/* ⬅ reduced padding */
+		}
+
+		.footer-left {
+			max-width: 300px;
+		}
+
+		.footer-right {
+			text-align: right;
+		}
+
+		.footer h3 {
+			color: #ffffff;
+			margin-bottom: 4px;
+			font-size: 15px;
+			/* ⬅ smaller heading */
+		}
+
+		.footer p {
+			margin: 2px 0;
+			line-height: 1.4;
+		}
+
+		.footer-bottom {
+			background: #162b40;
+			text-align: center;
+			padding: 6px;
+			/* ⬅ smaller height */
+			font-size: 11px;
+			color: #b0bec5;
+		}
+
+		/* Optional subtle animation */
+		.footer {
+			animation: footerFade 0.8s ease-in;
+		}
+
+		@keyframes footerFade {
+			from {
+				opacity: 0;
+			}
+
+			to {
+				opacity: 1;
+			}
+		}
+
+		/* ===== RESPONSIVE ===== */
+		@media (max-width: 768px) {
+			.header {
+				padding: 14px 20px;
+			}
+
+			.page-section {
+				padding: 40px 20px 25px;
+			}
+
+			.footer-container {
+				flex-direction: column;
+				text-align: center;
+				gap: 16px;
+			}
+
+			.footer-right {
+				text-align: center;
+			}
+		}
+	</style>
+</head>
+
+<body>
+
+	<!-- HEADER -->
+	<div th:replace="~{fragments/header :: header}"></div>
+
+	<!-- CONTACT SECTION -->
+	<section class="page-section">
+		<h2>Contact Us</h2>
+
+		<p class="page-desc">
+			Feel free to reach out to us for admissions,
+			courses or any other enquiries.
+		</p>
+
+		<div class="contact-container">
+			<div class="contact-box">
+				<p><strong>📍 Address:</strong> Tetelia Road, Near Assam Engineering<br>College, Jalukbari, Guwahati,
+					Assam 781013</p>
+				<p><strong>📧 Email:</strong> registrar@astu.ac.in</p>
+				<p><strong>📞 Phone:</strong> Reception: 03612732002 , 8811079300 <br> Controller of Examinations
+					:+918135847031</p>
+				<p><strong>⏰ Office Hours:</strong> Mon – Fri (9 AM – 5 PM)</p>
+			</div>
+		</div>
+	</section>
+
+	<!-- FOOTER -->
+	<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+
+</html>

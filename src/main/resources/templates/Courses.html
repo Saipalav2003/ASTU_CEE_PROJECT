@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<title>Courses | MyUniversity</title>
+	<link rel="icon" type="image/png" href="/images/favicon.png">
+
+	<link rel="stylesheet" th:href="@{/css/style.css}">
+
+	<style>
+		/* ===== BASE ===== */
+		body {
+			margin: 0;
+			font-family: 'Segoe UI', Arial, sans-serif;
+			background-color: #f4f6f8;
+			color: #2c3e50;
+		}
+
+		a {
+			text-decoration: none;
+			/* IMPORTANT: underline remove */
+		}
+
+		/* ===== HEADER ===== */
+		.header {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			padding: 14px 80px;
+			background: #1f3c58;
+			color: white;
+			box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+			animation: slideDown 0.6s ease;
+		}
+
+		.logo {
+			font-size: 20px;
+			font-weight: 600;
+			display: flex;
+			align-items: center;
+			gap: 6px;
+		}
+
+		.nav {
+			display: flex;
+			align-items: center;
+			gap: 24px;
+		}
+
+		/* NAV LINKS – NO LINE, CLEAN */
+		.nav a {
+			color: white;
+			font-size: 14px;
+			opacity: 0.85;
+			transition: opacity 0.3s ease;
+		}
+
+		.nav a:hover {
+			opacity: 1;
+		}
+
+		.btn-login {
+			padding: 7px 18px;
+			background: #f1c40f;
+			border-radius: 20px;
+			color: #2c3e50;
+			font-weight: 600;
+		}
+
+		@keyframes slideDown {
+			from {
+				opacity: 0;
+				transform: translateY(-15px);
+			}
+
+			to {
+				opacity: 1;
+				transform: translateY(0);
+			}
+		}
+
+		/* ===== COURSES SECTION ===== */
+		.courses-section {
+			padding: 55px 80px 40px;
+			background: #f4f6f8;
+		}
+
+		.courses-header {
+			text-align: center;
+			margin-bottom: 45px;
+		}
+
+		.courses-header h2 {
+			font-size: 30px;
+			color: #1f3c58;
+			margin-bottom: 8px;
+		}
+
+		.courses-header p {
+			font-size: 15px;
+			color: #555;
+			max-width: 650px;
+			margin: auto;
+			line-height: 1.6;
+		}
+
+		/* ===== COURSES GRID ===== */
+		.courses-grid {
+			display: grid;
+			grid-template-columns: repeat(3, 1fr);
+			gap: 30px;
+		}
+
+		.course-card {
+			background: white;
+			padding: 28px;
+			border-radius: 16px;
+			box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+			transition: transform 0.3s ease, box-shadow 0.3s ease;
+			position: relative;
+		}
+
+		/* LEFT BAR */
+		.course-card::before {
+			content: "";
+			position: absolute;
+			left: 0;
+			top: 0;
+			width: 6px;
+			height: 100%;
+			background: #1f3c58;
+			border-radius: 16px 0 0 16px;
+		}
+
+		.course-icon {
+			font-size: 34px;
+			margin-bottom: 14px;
+		}
+
+		.course-card h3 {
+			font-size: 18px;
+			color: #1f3c58;
+			margin-bottom: 10px;
+		}
+
+		.course-card h3 {
+		    position: relative;
+		    transition: color 0.3s ease;
+		}
+
+		/* underline accent */
+		.course-card h3::after {
+		    content: "";
+		    position: absolute;
+		    left: 0;
+		    bottom: -6px;
+		    width: 0;
+		    height: 3px;
+		    background: #ffb703;
+		    border-radius: 2px;
+		    transition: width 0.35s ease;
+		}
+
+		/* hover effect */
+		.course-card:hover h3 {
+		    color: #0d3b66;
+		}
+
+		.course-card:hover h3::after {
+		    width: 45px;
+		}
+
+
+		.course-card p {
+			font-size: 14px;
+			color: #555;
+			line-height: 1.6;
+		}
+
+		.course-card:hover {
+			transform: translateY(-6px);
+			box-shadow: 0 18px 35px rgba(0, 0, 0, 0.12);
+		}
+
+		.course-card {
+			opacity: 0;
+			transform: translateY(30px);
+			animation: cardFadeUp 0.6s ease forwards;
+		}
+		
+		.course-link {
+		    display: block;
+		    opacity: 0;
+		    transform: translateY(30px);
+		    animation: cardFadeUp 0.6s ease forwards;
+		}
+
+
+		/* Stagger delay */
+		.course-link:nth-child(1) { animation-delay: 0.3s; }
+		.course-link:nth-child(2) { animation-delay: 0.5s; }
+		.course-link:nth-child(3) { animation-delay: 0.7s; }
+		.course-link:nth-child(4) { animation-delay: 0.9s; }
+		.course-link:nth-child(5) { animation-delay: 1.1s; }
+		.course-link:nth-child(6) { animation-delay: 1.3s; }
+
+
+		@keyframes cardFadeUp {
+			from {
+				opacity: 0;
+				transform: translateY(30px);
+			}
+
+			to {
+				opacity: 1;
+				transform: translateY(0);
+			}
+		}
+
+		/* ================= SMALL FOOTER ================= */
+		.footer {
+			background: #1f3c58;
+			color: #cfd8dc;
+			font-size: 12px;
+		}
+
+		.footer-container {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			padding: 12px 50px;
+			/* ⬅ reduced padding */
+		}
+
+		.footer-left {
+			max-width: 300px;
+		}
+
+		.footer-right {
+			text-align: right;
+		}
+
+		.footer h3 {
+			color: #ffffff;
+			margin-bottom: 4px;
+			font-size: 15px;
+			/* ⬅ smaller heading */
+		}
+
+		.footer p {
+			margin: 2px 0;
+			line-height: 1.4;
+		}
+
+		.footer-bottom {
+			background: #162b40;
+			text-align: center;
+			padding: 6px;
+			/* ⬅ smaller height */
+			font-size: 11px;
+			color: #b0bec5;
+		}
+
+		/* Optional subtle animation */
+		.footer {
+			animation: footerFade 0.8s ease-in;
+		}
+
+		@keyframes footerFade {
+			from {
+				opacity: 0;
+			}
+
+			to {
+				opacity: 1;
+			}
+		}
+
+		/* ===== PAGE LOAD ANIMATION ===== */
+		.courses-section {
+			animation: sectionFadeUp 0.8s ease forwards;
+		}
+
+		@keyframes sectionFadeUp {
+			from {
+				opacity: 0;
+				transform: translateY(25px);
+			}
+
+			to {
+				opacity: 1;
+				transform: translateY(0);
+			}
+		}
+
+		.courses-header h2 {
+			animation: fadeUp 0.6s ease forwards;
+		}
+
+		.courses-header p {
+			animation: fadeUp 0.6s ease forwards;
+			animation-delay: 0.2s;
+		}
+
+		@keyframes fadeUp {
+			from {
+				opacity: 0;
+				transform: translateY(15px);
+			}
+
+			to {
+				opacity: 1;
+				transform: translateY(0);
+			}
+		}
+	</style>
+</head>
+
+<body>
+
+	<!-- HEADER -->
+	<div th:replace="~{fragments/header :: header}"></div>
+
+	<!-- COURSES SECTION -->
+	<section class="courses-section">
+
+		<div class="courses-header">
+			<h2>Our Courses</h2>
+			<p>
+				We offer industry-focused programs designed to build
+				strong academic foundations and practical skills
+				for successful careers.
+			</p>
+		</div>
+
+		<a th:href="@{/courses/computerscience}" class="course-link">
+		<div class="courses-grid">
+
+			<div class="course-card">
+				<div class="course-icon">💻</div>
+				<h3>Computer Science</h3>
+				<p>
+					Software Development, Artificial Intelligence,
+					Data Science, Cloud Computing and Cyber Security.
+				</p>
+			</div>
+
+			<a th:href="@{/courses/cybersecurity}" class="course-link">
+			<div class="course-card">
+				<div class="course-icon">🔐</div>
+				<h3>Cyber Security</h3>
+				<p>
+					Protecting systems, networks,
+					and data from digital attacks.
+				</p>
+			</div>
+
+			<a th:href="@{/courses/civilengineering}" class="course-link">
+			<div class="course-card">
+				<div class="course-icon">🏗️</div>
+				<h3>Civil Engineering</h3>
+				<p>
+					Construction Technology, Structural Design,
+					Smart Cities and Infrastructure Development.
+				</p>
+			</div>
+
+			<a th:href="@{/courses/informationtechnology}" class="course-link">
+			<div class="course-card">
+				<div class="course-icon">🖥️</div>
+				<h3>Information Technology</h3>
+				<p>
+					Software Development, Networking,
+					Cyber Security and Smart IT Solutions.
+				</p>
+			</div>
+
+			<a th:href="@{/courses/cloudcomputing}" class="course-link">
+			<div class="course-card">
+				<div class="course-icon">☁️</div>
+				<h3>Cloud Computing</h3>
+				<p>
+					On-demand access to data, storage,
+					and services over the internet.
+				</p>
+			</div>
+
+			<a th:href="@{/courses/ai}" class="course-link">
+			<div class="course-card">
+				<div class="course-icon">🤖</div>
+				<h3>Artificial Intelligence</h3>
+				<p>
+					Smart systems that learn, think, and
+					make decisions like humans.
+				</p>
+			</div>
+
+		</div>
+
+	</section>
+
+	<!-- FOOTER -->
+	<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+
+</html>

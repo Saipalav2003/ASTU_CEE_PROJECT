@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<title>Registration | ASTU</title>
+	<link rel="icon" type="image/png" href="/images/favicon.png">
+
+	<style>
+		body {
+			margin: 0;
+			font-family: Arial, sans-serif;
+			background: #f2f6fb;
+		}
+
+		/* ================= HEADER ================= */
+		.header {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			padding: 8px 60px;
+			background: #1f3c58;
+			color: white;
+			box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+			animation: headerSlide 0.8s ease-out;
+		}
+
+		.astu-logo {
+			height: 45px;
+			padding: 6px;
+			background: white;
+			border-radius: 50%;
+		}
+
+		.header img {
+			height: 45px;
+			width: auto;
+		}
+
+
+		.header-text h2 {
+			margin: 0;
+			font-size: 20px;
+			line-height: 1.2;
+		}
+
+		.sub-text {
+			margin-top: 6px;
+			/* 👈 HE MAIN CHANGE */
+			font-size: 13px;
+			opacity: 0.9;
+		}
+
+
+		.logo {
+			font-size: 20px;
+			font-weight: 600;
+			display: flex;
+			align-items: center;
+			gap: 6px;
+		}
+
+		.nav {
+			display: flex;
+			align-items: center;
+			gap: 22px;
+		}
+
+		.nav a {
+			color: white;
+			font-size: 14px;
+			opacity: 0.9;
+			text-decoration: none;
+		}
+
+		.nav a:hover {
+			opacity: 1;
+		}
+
+		.btn-login {
+			padding: 7px 18px;
+			background: #f1c40f;
+			border-radius: 20px;
+			color: #2c3e50;
+			font-weight: 600;
+		}
+
+		.btn-login:hover {
+			transform: translateY(-3px);
+			box-shadow: 0 8px 20px rgba(241, 196, 15, 0.35);
+		}
+
+		.btn-register {
+			padding: 7px 18px;
+			background: #f1c40f;
+			border-radius: 20px;
+			color: #2c3e50;
+			font-weight: 600;
+		}
+
+		.btn-register:hover {
+			transform: translateY(-3px);
+			box-shadow: 0 8px 20px rgba(241, 196, 15, 0.35);
+		}
+
+		/* HEADER ANIMATION */
+		.header {
+			animation: headerSlide 0.8s ease-out;
+		}
+
+		@keyframes headerSlide {
+			from {
+				opacity: 0;
+				transform: translateY(-20px);
+			}
+
+			to {
+				opacity: 1;
+				transform: translateY(0);
+			}
+		}
+
+		/* ================= STEPS BAR ================= */
+		.steps-bar {
+			background: #eef3f8;
+			/* light red background */
+			border-bottom: 1px solid #dce3ea;
+			overflow: hidden;
+		}
+
+		.steps-track {
+			display: inline-flex;
+			gap: 40px;
+			padding: 10px 0;
+			white-space: nowrap;
+			animation: moveSteps 40s linear infinite;
+		}
+
+		.step {
+			font-size: 13px;
+			font-weight: 600;
+			color: #b91c1c;
+			/* red text */
+		}
+
+		.step.active {
+			color: #b91c1c;
+			/* dark red */
+			font-weight: 700;
+			padding-bottom: 2px;
+		}
+
+
+		/* animation */
+		@keyframes moveSteps {
+			from {
+				transform: translateX(100%);
+			}
+
+			to {
+				transform: translateX(-100%);
+			}
+		}
+
+
+		/* ===== FORM CARD ===== */
+		.container {
+			display: flex;
+			justify-content: center;
+			margin-top: 16px;
+			margin-bottom: 30px;
+			/* 👈 NEW: footer gap */
+		}
+
+
+		.card {
+			width: 600px;
+			background: #ffffff;
+			padding: 26px 28px;
+			border-radius: 6px;
+			/* ⬅ sharp & official */
+			border: 1px solid #dce3ea;
+			/* ⬅ govt style border */
+			box-shadow: none;
+			/* ⬅ remove heavy shadow */
+			animation: formFadeUp 0.7s ease-out;
+			/* 👈 NEW */
+			position: relative;
+		}
+
+
+
+		.card h3 {
+			text-align: center;
+			margin-bottom: 18px;
+			font-size: 18px;
+			color: #1f3c58;
+			font-weight: 600;
+		}
+
+
+
+		/* ===== FORM GRID ===== */
+		.form-row {
+			display: flex;
+			gap: 28px;
+			margin-bottom: 14px;
+		}
+
+
+
+		.form-group {
+			flex: 1;
+		}
+
+		label {
+			font-size: 13px;
+			font-weight: 600;
+			color: #334155;
+		}
+
+
+		input,
+		select {
+			width: 100%;
+			padding: 9px 10px;
+			margin-top: 5px;
+			border-radius: 4px;
+			border: 1px solid #bfc7d1;
+			font-size: 13px;
+			background: #ffffff;
+		}
+
+		input:focus,
+		select:focus {
+			outline: none;
+			border-color: #1f3c58;
+		}
+
+
+		input:focus,
+		select:focus {
+			outline: none;
+			border-color: #2563eb;
+			background: #ffffff;
+			box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+		}
+
+
+		/* ===== OTP ===== */
+		.otp-row {
+			display: flex;
+			gap: 12px;
+			align-items: end;
+		}
+
+
+
+		.btn {
+			padding: 10px 14px;
+			border: none;
+			cursor: pointer;
+			font-size: 13px;
+			border-radius: 4px;
+		}
+
+		.btn-blue {
+			background: #1f3c58;
+			color: white;
+			padding: 10px 15px;
+			border-radius: 4px;
+			font-size: 13px;
+			font-weight: 600;
+			border: none;
+			cursor: pointer;
+		}
+
+		.btn-blue:hover {
+			transform: translateY(-2px);
+			box-shadow: 0 8px 20px #2c3e50;
+		}
+
+
+
+		.btn-green {
+			width: 100%;
+			background: #1f3c58;
+			color: white;
+			font-size: 14px;
+			padding: 11px;
+			margin-top: 18px;
+			border-radius: 4px;
+			font-weight: 600;
+			border: none;
+			cursor: pointer;
+		}
+
+		.btn-green:hover {
+			transform: translateY(-2px);
+			box-shadow: 0 8px 20px #2c3e50;
+		}
+
+
+
+		.login-text {
+			text-align: center;
+			margin-top: 12px;
+			font-size: 13px;
+			color: #475569;
+		}
+
+
+
+		.login-text a {
+			color: #0d6efd;
+			font-weight: bold;
+			text-decoration: none;
+		}
+
+
+		/* ===== FORM ANIMATION ===== */
+		@keyframes formFadeUp {
+			from {
+				opacity: 0;
+				transform: translateY(20px);
+			}
+
+			to {
+				opacity: 1;
+				transform: translateY(0);
+			}
+		}
+
+		/* ===== PASSWORD EYE FIX ===== */
+		.form-group {
+			position: relative;
+		}
+
+		.form-group input[type="password"] {
+			padding-right: 5px;
+			/* eye sathi space */
+		}
+
+		.eye {
+			position: absolute;
+			right: 5px;
+			top: 32px;
+			/* label mule thoda khali */
+			cursor: pointer;
+			font-size: 14px;
+			color: #555;
+		}
+
+		/* ================= Success message ================= */
+		.success-alert {
+			background: #e6f9f0;
+			color: #0f5132;
+			border: 1px solid #badbcc;
+			padding: 12px;
+			border-radius: 6px;
+			text-align: center;
+			margin-bottom: 16px;
+			font-size: 14px;
+			font-weight: 600;
+		}
+
+		/* ================= Error message (Already Registered) ================= */
+		.error-alert {
+			background: #fdecea;
+			/* soft red */
+			color: #842029;
+			/* dark red text */
+			border: 1px solid #f5c2c7;
+			/* light red border */
+			padding: 12px;
+			border-radius: 6px;
+			text-align: center;
+			margin-bottom: 16px;
+			font-size: 14px;
+			font-weight: 600;
+		}
+
+		.form-error {
+			background-color: #fdecea;
+			color: #b71c1c;
+			border: 1px solid #f5c2c7;
+			padding: 12px 15px;
+			margin-bottom: 16px;
+			border-radius: 6px;
+			font-size: 14px;
+			font-weight: 500;
+			text-align: center;
+		}
+
+		/* ================= SMALL FOOTER ================= */
+		.footer {
+			background: #1f3c58;
+			color: #cfd8dc;
+			font-size: 12px;
+		}
+
+		.footer-container {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			padding: 12px 50px;
+			/* ⬅ reduced padding */
+		}
+
+		.footer-left {
+			max-width: 300px;
+		}
+
+		.footer-right {
+			text-align: right;
+		}
+
+		.footer h3 {
+			color: #ffffff;
+			margin-bottom: 4px;
+			font-size: 15px;
+			/* ⬅ smaller heading */
+		}
+
+		.footer p {
+			margin: 2px 0;
+			line-height: 1.4;
+		}
+
+		.footer-bottom {
+			background: #162b40;
+			text-align: center;
+			padding: 6px;
+			/* ⬅ smaller height */
+			font-size: 11px;
+			color: #b0bec5;
+		}
+
+		/* Optional subtle animation */
+		.footer {
+			animation: footerFade 0.8s ease-in;
+		}
+
+		@keyframes footerFade {
+			from {
+				opacity: 0;
+			}
+
+			to {
+				opacity: 1;
+			}
+		}
+
+
+		/* ===== STEP BADGE (PROFESSIONAL) ===== */
+		.step-inside {
+			position: absolute;
+			top: 18px;
+			/* card  */
+			right: 18px;
+			/* left side – official look */
+
+			background: #eef3f8;
+			/* light govt blue */
+			color: #b0bec5;
+
+			font-size: 13px;
+			/*  smaller & clean */
+			font-weight: 600;
+
+			padding: 4px 10px;
+			border-radius: 14px;
+			/* pill badge */
+
+			border: 1px solid #d6dee8;
+
+			letter-spacing: 0.3px;
+
+			user-select: none;
+			pointer-events: none;
+		}
+	</style>
+</head>
+
+<body>
+
+	<!-- HEADER -->
+	<div th:replace="~{fragments/header :: header}"></div>
+
+	<!-- ================= STEPS BAR ================= -->
+	<div class="steps-bar">
+		<div class="steps-track">
+			<span class="step active">Step 1 – Registration</span>
+			<span class="step">Step 2 – Candidate's Login</span>
+			<span class="step">Step 3 – Application Form</span>
+			<span class="step">Step 4 – Review / Edit Form</span>
+			<span class="step">Step 5 – Online Payment</span>
+			<span class="step">Step 6 – Application Report (Acknowledgment) Print</span>
+		</div>
+	</div>
+
+
+	<div th:if="${successMessage}" class="success-alert">
+		<span th:text="${successMessage}"></span>
+	</div>
+
+	<div th:if="${errorMessage}" class="error-alert">
+		<span th:text="${errorMessage}"></span>
+	</div>
+
+	<!-- FORM TOP ERROR -->
+				<div id="formError" class="form-error" style="display:none;"></div>
+
+	<!-- FORM -->
+	<div class="container">
+		<div class="card">
+
+			<div class="step-inside">Step 1</div>
+
+			<h3>Registration</h3>
+
+			
+			<form th:action="@{/register}" method="post">
+
+				<div class="form-row">
+					<div class="form-group">
+						<label>Academic Year of Admission *</label>
+						<select disabled>
+							<option>2026-27</option>
+						</select>
+						<!-- Backend sathi actual value -->
+						<input type="hidden" name="academicYear" value="2026-27">
+					</div>
+
+					<div class="form-group">
+						<label>Enter Candidate's Email-ID *</label>
+						<input type="email" name="email" placeholder="Email ID" required>
+					</div>
+				</div>
+
+				<div class="form-row otp-row">
+					<div class="form-group">
+						<div class="form-group">
+							<label>Mobile No. to be registered *</label>
+							<input type="tel" name="mobile" placeholder="+91 xxxxxxxxxx" maxlength="10"
+								pattern="[0-9]{10}" inputmode="numeric"
+								oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10)" required>
+						</div>
+
+					</div>
+
+					<button type="button" class="btn btn-blue" onclick="sendOtp()">Send OTP</button>
+
+					<div class="form-group">
+						<div class="form-group">
+							<label>Enter OTP *</label>
+							<input type="text" name="otp" placeholder="xxxxxx" maxlength="6" pattern="[0-9]{6}"
+								inputmode="numeric" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 6)"
+								required>
+						</div>
+
+					</div>
+
+					<button type="button" class="btn btn-blue" onclick="verifyOtp()">Verify</button>
+				</div>
+
+				<div class="form-row">
+					<div class="form-group">
+						<label>Password *</label>
+						<input type="password" name="password" id="password" placeholder="Enter Password" required>
+						<span class="eye" onclick="togglePassword('password')">👁</span>
+					</div>
+
+
+					<div class="form-row">
+						<div class="form-group">
+							<label>Confirm Password *</label>
+							<input type="password" name="confirmPassword" id="confirmPassword"
+								placeholder="Confirm Password" required>
+							<span class="eye" onclick="togglePassword('confirmPassword')">👁</span>
+						</div>
+
+					</div>
+
+
+
+				</div>
+
+				<button type="submit" class="btn btn-green">Register</button>
+
+				<div class="login-text">
+					Already registered? <a th:href="@{/login}">Login Here</a>
+				</div>
+
+			</form>
+
+		</div>
+	</div>
+
+	<script>
+		function togglePassword(id) {
+			const field = document.getElementById(id);
+			field.type = field.type === "password" ? "text" : "password";
+		}
+	</script>
+
+
+	<!-- FOOTER -->
+	<div th:replace="~{fragments/footer :: footer}"></div>
+
+	<script>
+		function sendOtp() {
+			fetch('/send-register-otp', {
+				method: 'POST',
+				headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+				body: 'mobile=' + document.querySelector('[name="mobile"]').value
+			})
+				.then(res => res.text())
+				.then(alert);
+		}
+
+		function verifyOtp() {
+			fetch('/verify-register-otp', {
+				method: 'POST',
+				headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+				body: 'otp=' + document.querySelector('[name="otp"]').value
+			})
+				.then(res => res.text())
+				.then(alert);
+		}
+	</script>
+
+	<script>
+		setTimeout(() => {
+			const errorBox = document.querySelector('.error-alert');
+			if (errorBox) {
+				errorBox.style.transition = "opacity 0.5s ease";
+				errorBox.style.opacity = "0";
+				setTimeout(() => errorBox.remove(), 500);
+			}
+		}, 3500);
+	</script>
+
+	<!-- mobile register error -->
+	<script>
+		function sendOtp() {
+
+			const email = document.querySelector('input[name="email"]').value.trim();
+			const mobile = document.querySelector('input[name="mobile"]').value.trim();
+			const formError = document.getElementById("formError");
+
+			formError.style.display = "none";
+			formError.innerText = "";
+
+			fetch("/send-otp", {
+				method: "POST",
+				headers: {
+					"Content-Type": "application/x-www-form-urlencoded"
+				},
+				body: `email=${encodeURIComponent(email)}&mobile=${encodeURIComponent(mobile)}`
+			})
+				.then(res => {
+					if (!res.ok) {
+						return res.text().then(msg => {throw msg});
+					}
+					return res.text();
+				})
+				.then(msg => {
+					// OTP sent successfully
+					alert(msg); // or show green message
+				})
+				.catch(err => {
+					// 🔴 ERROR AT TOP OF FORM
+					formError.innerText = err;
+					formError.style.display = "block";
+					
+					// ⏳ auto hide after 4 seconds
+					setTimeout(() => {
+						formError.style.display = "none";
+						formError.innerText = "";
+					}, 4000);
+					
+					window.scrollTo({top: 0, behavior: "smooth"});
+				});
+		}
+	</script>
+
+</body>
+
+</html>

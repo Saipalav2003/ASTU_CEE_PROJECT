@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<title>About Us | ASTU</title>
+	<link rel="icon" type="image/png" href="/images/favicon.png">
+
+	<!-- GLOBAL CSS (optional if already present) -->
+	<link rel="stylesheet" th:href="@{/css/style.css}">
+
+	<style>
+		/* ========== RESET / BASE ========== */
+		body {
+			margin: 0;
+			font-family: 'Segoe UI', Arial, sans-serif;
+			background-color: #f4f6f8;
+			color: #2c3e50;
+		}
+
+		a {
+			text-decoration: none;
+		}
+
+		/* ================= HEADER ================= */
+		.header {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			padding: 8px 60px;
+			background: #1f3c58;
+			color: white;
+			box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+			animation: headerSlide 0.8s ease-out;
+		}
+
+		.astu-logo {
+			height: 45px;
+			padding: 6px;
+			background: white;
+			border-radius: 50%;
+		}
+
+		.header img {
+			height: 45px;
+			width: auto;
+		}
+
+
+		.header-text h2 {
+			margin: 0;
+			font-size: 20px;
+			line-height: 1.2;
+		}
+
+		.sub-text {
+			margin-top: 6px;
+			/* 👈 HE MAIN CHANGE */
+			font-size: 13px;
+			opacity: 0.9;
+		}
+
+		.logo {
+			font-size: 20px;
+			font-weight: 600;
+			display: flex;
+			align-items: center;
+			gap: 6px;
+		}
+
+		.nav {
+			display: flex;
+			align-items: center;
+			gap: 22px;
+		}
+
+		/* NAV LINKS – CLEAN & PROFESSIONAL */
+		.nav a {
+			color: white;
+			font-size: 14px;
+			opacity: 0.85;
+			position: relative;
+			padding-bottom: 4px;
+			transition: opacity 0.3s ease;
+		}
+
+		.nav a::after {
+			content: "";
+			position: absolute;
+			left: 0;
+			bottom: 0;
+			width: 0%;
+			height: 2px;
+			background: #f1c40f;
+			transition: width 0.3s ease;
+		}
+
+		.nav a:hover {
+			opacity: 1;
+		}
+
+		.nav a:hover::after {
+			width: 100%;
+		}
+
+		.btn-login {
+			padding: 7px 18px;
+			background: #f1c40f;
+			border-radius: 20px;
+			color: #2c3e50;
+			font-weight: 600;
+		}
+
+		.btn-register {
+			padding: 7px 18px;
+			background: #f1c40f;
+			border-radius: 20px;
+			color: #2c3e50;
+			font-weight: 600;
+		}
+
+		.btn-register:hover {
+			transform: translateY(-3px);
+			box-shadow: 0 8px 20px rgba(241, 196, 15, 0.35);
+		}
+
+		@keyframes headerSlide {
+			from {
+				opacity: 0;
+				transform: translateY(-20px);
+			}
+
+			to {
+				opacity: 1;
+				transform: translateY(0);
+			}
+		}
+
+
+		.about-text h2 {
+			animation: fadeUp 0.6s ease forwards;
+		}
+
+		.about-text p {
+			opacity: 0;
+			animation: fadeUp 0.6s ease forwards;
+		}
+
+		.about-card {
+			opacity: 0;
+			transform: translateY(30px);
+			animation: cardFadeUp 0.6s ease forwards;
+		}
+
+		/* Stagger effect */
+		.about-card:nth-child(1) {
+			animation-delay: 0.3s;
+		}
+
+		.about-card:nth-child(2) {
+			animation-delay: 0.5s;
+		}
+
+		.about-card:nth-child(3) {
+			animation-delay: 0.7s;
+		}
+
+		@keyframes cardFadeUp {
+			from {
+				opacity: 0;
+				transform: translateY(30px);
+			}
+
+			to {
+				opacity: 1;
+				transform: translateY(0);
+			}
+		}
+
+
+		/* Paragraph delay */
+		.about-text p:nth-of-type(1) {
+			animation-delay: 0.2s;
+		}
+
+		.about-text p:nth-of-type(2) {
+			animation-delay: 0.4s;
+		}
+
+		.about-text p:nth-of-type(3) {
+			animation-delay: 0.6s;
+		}
+
+		.about-text p:nth-of-type(4) {
+			animation-delay: 0.8s;
+		}
+
+		.about-text p:nth-of-type(5) {
+			animation-delay: 1.2s;
+		}
+
+		.about-text p:nth-of-type(6) {
+			animation-delay: 1.4s;
+		}
+
+		@keyframes fadeUp {
+			from {
+				opacity: 0;
+				transform: translateY(20px);
+			}
+
+			to {
+				opacity: 1;
+				transform: translateY(0);
+			}
+		}
+
+		/* ========== ABOUT SECTION ========== */
+		.about-section {
+			background: #f4f6f8;
+			padding: 50px 80px 30px;
+		}
+
+		.about-container {
+			display: flex;
+			gap: 60px;
+			align-items: flex-start;
+		}
+
+		/* LEFT TEXT 
+		.about-text {
+			flex: 1;
+		}
+
+		.about-text h2 {
+			font-size: 28px;
+			margin-bottom: 16px;
+			color: #1f3c58;
+		}
+
+		.about-text p {
+			font-size: 15px;
+			line-height: 1.7;
+			color: #555;
+			margin-bottom: 16px;
+		}*/
+
+
+
+
+		/* RIGHT CARDS
+		.about-cards {
+			flex: 1;
+			display: grid;
+			grid-template-columns: repeat(2, 1fr);
+			gap: 20px;
+		}
+
+		.about-card {
+			background: white;
+			padding: 24px;
+			border-radius: 14px;
+			min-height: 140px;
+			box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+			transition: transform 0.3s ease, box-shadow 0.3s ease;
+		}
+
+		.about-card h3 {
+			font-size: 16px;
+			margin-bottom: 8px;
+			color: #1f3c58;
+		}
+
+		.about-card p {
+			font-size: 14px;
+			color: #555;
+		}
+
+		.about-card:hover {
+			transform: translateY(-6px);
+			box-shadow: 0 16px 30px rgba(0, 0, 0, 0.12);
+		} */
+
+		/* ================= SMALL FOOTER ================= */
+		.footer {
+			background: #1f3c58;
+			color: #cfd8dc;
+			font-size: 12px;
+		}
+
+		.footer-container {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			padding: 12px 50px;
+			/* ⬅ reduced padding */
+		}
+
+		.footer-left {
+			max-width: 300px;
+		}
+
+		.footer-right {
+			text-align: right;
+		}
+
+		.footer h3 {
+			color: #ffffff;
+			margin-bottom: 4px;
+			font-size: 15px;
+			/* ⬅ smaller heading */
+		}
+
+		.footer p {
+			margin: 2px 0;
+			line-height: 1.4;
+		}
+
+		.footer-bottom {
+			background: #162b40;
+			text-align: center;
+			padding: 6px;
+			/* ⬅ smaller height */
+			font-size: 11px;
+			color: #b0bec5;
+		}
+
+		/* Optional subtle animation */
+		.footer {
+			animation: footerFade 0.8s ease-in;
+		}
+
+		@keyframes footerFade {
+			from {
+				opacity: 0;
+			}
+
+			to {
+				opacity: 1;
+			}
+		}
+
+		/* ========== RESPONSIVE ========== */
+		@media (max-width: 900px) {
+			.about-container {
+				flex-direction: column;
+			}
+
+			.about-cards {
+				grid-template-columns: 1fr;
+			}
+
+			.about-section {
+				padding: 50px 30px;
+			}
+
+			.footer-container {
+				flex-direction: column;
+				text-align: center;
+				gap: 20px;
+			}
+
+			.footer-right {
+				text-align: center;
+			}
+		}
+
+		/* ===== ABOUT SECTION PAGE LOAD ===== */
+		.about-section {
+			animation: sectionFadeUp 0.8s ease forwards;
+		}
+
+
+
+		@keyframes sectionFadeUp {
+			from {
+				opacity: 0;
+				transform: translateY(30px);
+			}
+
+			to {
+				opacity: 1;
+				transform: translateY(0);
+			}
+		}
+	</style>
+</head>
+
+<body>
+
+	<!-- HEADER FRAGMENT -->
+	<div th:replace="~{fragments/header :: header}"></div>
+
+	<!-- ABOUT CONTENT -->
+	<section class="about-section">
+		<div class="about-container">
+
+			<!-- LEFT -->
+			<div class="about-text">
+				<h2>About University</h2>
+
+				<p>
+					The Assam Science and Technology University was established by Government of Assam under Assam
+					Science & Technology University Act 2009. It aims to provide education and research in the field of
+					science & technology and other professional courses in Assam. ASTU is the premier and only technical
+					university in the North Eastern Region of India. The university is responsible for academic
+					regulation of all undergraduate and post-graduate programs in engineering, and pharmaceutical
+					sciences and a few professional courses in science and management sectors. ASTU also conducts an
+					in-house post-graduate course in Energy Engineering. Since its inception, ASTU has been undertaking
+					high quality teaching and research in frontier areas of science & technology continuously upgrading
+					the syllabi and creating environment for international standard research and emphasizing in bridging
+					the ancient wisdom of the region with modern technology.
+				</p>
+
+				<p>
+					Within a very short time of its establishment, ASTU pioneered in establishing a Central Research Hub
+					(CRH), a facility which is not common in Indian universities, and the first of its kind in the North
+					Eastern Region of India. ASTU CRH was initiated in 2018 under the TEQIP-III, MHRD. It aims to create
+					the best possible environment with state-of-the-art facilities for research and innovation to
+					flourish within the region. ASTU will also harness the expertise of leading researchers across the
+					country and the globe to focus on challenge-led, disciplinary and inter- disciplinary research thus
+					strengthening the capability for research along with innovation and knowledge exchange. The Phase-I
+					of ASTU CRH was established in 2019 with the following four laboratories:
+				</p>
+
+				<p>
+					With strong industry partnerships and dedicated placement
+					support, we help students achieve their career goals
+					confidently.
+				</p>
+
+				<p>
+					1. Multi-disciplinary Experimental & Testing Accessible Laboratory (METAL)<br>
+					2. Energy Research Laboratory (EEL)<br>
+					3. Material Science Research Laboratory (MSRL)<br>
+					4. Tribology Laboratory (TL)
+				</p>
+
+				<p>
+					There are also two other facilities under CRH, which are:
+				</p>
+
+				<p>
+					1. Internal Combustion Engine Research Laboratory<br>
+					2. Computational Research Laboratory
+				</p>
+			</div>
+
+
+
+		</div>
+	</section>
+
+	<!-- FOOTER FRAGMENT -->
+	<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+
+</html>
