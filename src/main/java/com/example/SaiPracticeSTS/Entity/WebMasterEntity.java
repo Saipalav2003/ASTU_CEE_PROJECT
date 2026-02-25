@@ -23,7 +23,7 @@ public class WebMasterEntity {
     @JoinColumn(name = "student")
     private StdRegisterEntity stdRegister;
 
-    @Column(name = "applicationNo")
+    @Column(unique = true)
     private Long applicationNo;
 
     @Column(name = "cname")

@@ -198,7 +198,6 @@
 			font-weight: bold;
 		}
 
-
 		/* animation */
 		@keyframes moveSteps {
 			from {
@@ -1062,9 +1061,9 @@
 				Step 1 – Registration
 				<span th:if="${registrationDone}" class="tick">✔</span>
 			</span>
-			<span class="step" th:classappend="${registrationDone} ? ' completed'">
+			<span class="step" th:classappend="${loginDone} ? ' completed'">
 				Step 2 – Candidate's Login
-				<span th:if="${registrationDone}" class="tick">✔</span>
+				<span th:if="${loginDone}" class="tick">✔</span>
 			</span>
 			<span class="step active">Step 3 – Application Form</span>
 			<span class="step">Step 4 – Review / Edit Form</span>
@@ -1134,7 +1133,7 @@
 
 					<div class="form-group">
 						<label>Age on 1st July 2025 <span>*</span></label>
-						<input type="text" placeholder="Age" name="age" id="age">
+						<input type="text" placeholder="Age" name="age" id="age" readonly>
 						<small class="error-msg"></small>
 					</div>
 				</div>
@@ -1770,6 +1769,8 @@
 		</div>
 	</div>
 
+	<script src="/js/application-validation.js"></script>
+
 
 
 	<script>
@@ -2008,7 +2009,7 @@
 	</script>
 
 
-		<!--OBC sub category and CGEQuata None hide show -->
+	<!--OBC sub category and CGEQuata None hide show -->
 	<script>
 		document.addEventListener("DOMContentLoaded", function () {
 
@@ -2075,7 +2076,7 @@
 	</script>
 
 
-	<!--===== JEE HIDE SHOW =====-->
+	<!--===== CEE HIDE SHOW =====-->
 	<script>
 		document.addEventListener("DOMContentLoaded", function () {
 
@@ -2104,6 +2105,32 @@
 				});
 			});
 
+		});
+	</script>
+
+	<!--Auto Age Calculate-->
+	<script>
+		document.getElementById("dob").addEventListener("change", function () {
+
+			const dobValue = this.value;
+			if (!dobValue) return;
+
+			const dob = new Date(dobValue);
+
+			// 1st January 2026
+			const referenceDate = new Date("2026-01-01");
+
+			let age = referenceDate.getFullYear() - dob.getFullYear();
+
+			const monthDiff = referenceDate.getMonth() - dob.getMonth();
+			const dayDiff = referenceDate.getDate() - dob.getDate();
+
+			// Adjust age if birthday not completed before Jan 1
+			if (monthDiff < 0 || (monthDiff === 0 && dayDiff < 0)) {
+				age--;
+			}
+
+			document.getElementById("age").value = age;
 		});
 	</script>
 

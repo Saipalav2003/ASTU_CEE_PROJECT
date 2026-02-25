@@ -133,6 +133,20 @@
 			box-shadow: 0 8px 20px rgba(241, 196, 15, 0.35);
 		}
 
+		.btn-report {
+			padding: 7px 18px;
+			background: #f1c40f;
+			border-radius: 20px;
+			color: #2c3e50;
+			font-weight: 600;
+			font-size: 12px;
+		}
+
+		.btn-report:hover {
+			transform: translateY(-3px);
+			box-shadow: 0 8px 20px rgba(241, 196, 15, 0.35);
+		}
+
 		/* ================= VALIDATION ================= */
 		.error-msg {
 			color: #e74c3c;
@@ -191,65 +205,6 @@
 
 			to {
 				transform: translateX(-100%);
-			}
-		}
-
-
-		/* success msg */
-		.toast {
-			position: fixed;
-			top: 20px;
-			right: 20px;
-			min-width: 320px;
-			display: flex;
-			gap: 14px;
-			padding: 16px 18px;
-			border-radius: 12px;
-			font-family: "Segoe UI", sans-serif;
-			box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
-			backdrop-filter: blur(10px);
-			animation: slideIn 0.6s ease;
-			z-index: 9999;
-		}
-
-		.success-toast {
-			background: linear-gradient(135deg, #ecfdf5, #d1fae5);
-			border-left: 6px solid #10b981;
-		}
-
-		.toast-icon {
-			width: 38px;
-			height: 38px;
-			border-radius: 50%;
-			background: #10b981;
-			color: white;
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			font-size: 18px;
-			font-weight: bold;
-		}
-
-		.toast-content strong {
-			font-size: 15px;
-			color: #065f46;
-		}
-
-		.toast-content p {
-			margin: 4px 0 0;
-			font-size: 13px;
-			color: #047857;
-		}
-
-		@keyframes slideIn {
-			from {
-				opacity: 0;
-				transform: translateX(40px);
-			}
-
-			to {
-				opacity: 1;
-				transform: translateX(0);
 			}
 		}
 
@@ -989,10 +944,10 @@
 			backdrop-filter: blur(4px);
 		}
 
-		/* Step 3 specific color */
-		.step-3 {
+		/* Step 4 specific color */
+		.step-4 {
 			background: #eef3f8;
-			color: #1f3c58;
+			color: #b0bec5;
 			border-color: #d6dee8;
 		}
 	</style>
@@ -1029,12 +984,15 @@
 				Step 1 – Registration
 				<span th:if="${registrationDone}" class="tick">✔</span>
 			</span>
-			<span class="step" th:classappend="${registrationDone} ? ' completed'">
+			<span class="step" th:classappend="${loginDone} ? ' completed'">
 				Step 2 – Candidate's Login
-				<span th:if="${registrationDone}" class="tick">✔</span>
+				<span th:if="${loginDone}" class="tick">✔</span>
 			</span>
-			<span class="step active">Step 3 – Application Form</span>
-			<span class="step">Step 4 – Review / Edit Form</span>
+			<span class="step" th:classappend="${applicationDone} ? ' completed'">
+				Step 3 – Application Form
+				<span th:if="${applicationDone}" class="tick">✔</span>
+			</span>
+			<span class="step active">Step 4 – Review / Edit Form</span>
 			<span class="step">Step 5 – Online Payment</span>
 			<span class="step">Step 6 – Application Report (Acknowledgment) Print</span>
 		</div>
@@ -1048,6 +1006,7 @@
 			<a href="/apply" class="btn-apply">Application Form</a>
 			<a href="/edit" class="btn-edit">Review / Edit Form</a>
 			<a href="/payment" class="btn-payment">Online Payment</a>
+			<a href="/report" class="btn-report">Application Report (Acknowledgment) Print</a>
 			<a href="/" class="logout-btn">Logout</a>
 		</div>
 	</div>
@@ -1056,14 +1015,15 @@
 
 	<div class="form-wrapper">
 
-		<div class="step-badge step-3">Step 3</div>
+		<div class="step-badge step-4">Step 4</div>
 
-		<h2>Application Form</h2>
+		<h2>Review / Edit Form</h2>
 
-		<form th:action="@{/save-application}" th:object="${webMaster}" method="post" id="applicationForm"
-			onsubmit="return validateForm()" novalidate>
+		<!--<form th:action="@{/update}" th:object="${webMaster}" method="post" enctype="multipart/form-data">-->
 
+		<form th:action="@{/update}" th:object="${webMaster}" method="post">
 
+			<input type="hidden" name="id" th:field="*{id}" />
 
 			<!-- ================= PERSONAL INFORMATION ================= -->
 			<div class="section">
@@ -1095,13 +1055,13 @@
 
 					<div class="form-group">
 						<label>Date of Birth <span>*</span></label>
-						<input type="date" placeholder="DOB" th:field="*{dob}">
+						<input type="date" id="dob" placeholder="DOB" th:field="*{dob}">
 						<small class="error-msg"></small>
 					</div>
 
 					<div class="form-group">
-						<label>Age on 1st July 2025 <span>*</span></label>
-						<input type="text" placeholder="Age" th:field="*{age}">
+						<label>Age on 1st January 2026 <span>*</span></label>
+						<input type="text" id="age" placeholder="Age" th:field="*{age}" readonly>
 						<small class="error-msg"></small>
 					</div>
 				</div>
@@ -1112,9 +1072,9 @@
 					<div class="form-group">
 						<label>Gender <span>*</span></label>
 						<div class="radio-group">
-							<label><input type="radio" th:field="*{gender}"> Male</label>
-							<label><input type="radio" th:field="*{gender}"> Female</label>
-							<label><input type="radio" th:field="*{gender}"> Other</label>
+							<label><input type="radio" th:field="*{gender}" value="MALE"> Male</label>
+							<label><input type="radio" th:field="*{gender}" value="FEMALE"> Female</label>
+							<label><input type="radio" th:field="*{gender}" value="OTHER"> Other</label>
 						</div>
 						<small class="error-msg" id="genderError"></small>
 					</div>
@@ -1122,8 +1082,8 @@
 					<div class="form-group">
 						<label>Permanent Resident of Assam <span>*</span></label>
 						<div class="radio-group">
-							<label><input type="radio" th:field="*{per_resident}"> YES</label>
-							<label><input type="radio" th:field="*{per_resident}"> NO</label>
+							<label><input type="radio" th:field="*{per_resident}" value="YES"> YES</label>
+							<label><input type="radio" th:field="*{per_resident}" value="NO"> NO</label>
 						</div>
 						<small class="error-msg" id="residentError"></small>
 					</div>
@@ -1180,42 +1140,43 @@
 						<label>State <span>*</span></label>
 						<select th:field="*{state}" required>
 							<option value="">Select</option>
-							<option>01-ANDAMAN AND NICOBAR ISLANDS</option>
-							<option>02-ANDHRA PRADESH</option>
-							<option>03-ARUNACHAL PRADESH</option>
-							<option>04-ASSAM</option>
-							<option>05-BIHAR</option>
-							<option>06-CHANDIGARH</option>
-							<option>07-CHHATTISGARH</option>
-							<option>08-DADRA AND NAGAR HAVELI</option>
-							<option>09-DAMAN AND DIU</option>
-							<option>10-NATIONAL CAPITAL TERRITORY OF DELHI</option>
-							<option>11-GOA</option>
-							<option>12-GUJARAT</option>
-							<option>13-HARYANA</option>
-							<option>14-HIMACHAL PRADESH</option>
-							<option>15-JAMMU AND KASHMIR</option>
-							<option>16-JHARKHAND</option>
-							<option>17-KARNATAKA</option>
-							<option>18-KERALA</option>
-							<option>19-LAKSHADWEEP</option>
-							<option>20-MADHYA PRADESH</option>
-							<option>21-MAHARASHTRA</option>
-							<option>22-MANIPUR</option>
-							<option>23-MEGHALAYA</option>
-							<option>24-MIZORAM</option>
-							<option>25-NAGALAND</option>
-							<option>26-ORISSA</option>
-							<option>27-PUDUCHERRY</option>
-							<option>28-PUNJAB</option>
-							<option>29-RAJASTHAN</option>
-							<option>30-SIKKIM</option>
-							<option>31-TAMIL NADU</option>
-							<option>32-TRIPURA</option>
-							<option>33-UTTAR PRADESH</option>
-							<option>34-UTTARAKHAND</option>
-							<option>35-WEST BENGAL</option>
-							<option>36-TELANGANA</option>
+							<option value="01-ANDAMAN AND NICOBAR ISLANDS">01-ANDAMAN AND NICOBAR ISLANDS</option>
+							<option value="02-ANDHRA PRADESH">02-ANDHRA PRADESH</option>
+							<option value="03-ARUNACHAL PRADESH">03-ARUNACHAL PRADESH</option>
+							<option value="04-ASSAM">04-ASSAM</option>
+							<option value="05-BIHAR">05-BIHAR</option>
+							<option value="06-CHANDIGARH">06-CHANDIGARH</option>
+							<option value="07-CHHATTISGARH">07-CHHATTISGARH</option>
+							<option value="08-DADRA AND NAGAR HAVELI">08-DADRA AND NAGAR HAVELI</option>
+							<option value="09-DAMAN AND DIU">09-DAMAN AND DIU</option>
+							<option value="10-NATIONAL CAPITAL TERRITORY OF DELHI">10-NATIONAL CAPITAL TERRITORY OF
+								DELHI</option>
+							<option value="11-GOA">11-GOA</option>
+							<option value="12-GUJARAT">12-GUJARAT</option>
+							<option value="13-HARYANA">13-HARYANA</option>
+							<option value="14-HIMACHAL PRADESH">14-HIMACHAL PRADESH</option>
+							<option value="15-JAMMU AND KASHMIR">15-JAMMU AND KASHMIR</option>
+							<option value="16-JHARKHAND">16-JHARKHAND</option>
+							<option value="17-KARNATAKA">17-KARNATAKA</option>
+							<option value="18-KERALA">18-KERALA</option>
+							<option value="19-LAKSHADWEEP">19-LAKSHADWEEP</option>
+							<option value="20-MADHYA PRADESH">20-MADHYA PRADESH</option>
+							<option value="21-MAHARASHTRA">21-MAHARASHTRA</option>
+							<option value="22-MANIPUR">22-MANIPUR</option>
+							<option value="23-MEGHALAYA">23-MEGHALAYA</option>
+							<option value="24-MIZORAM">24-MIZORAM</option>
+							<option value="25-NAGALAND">25-NAGALAND</option>
+							<option value="26-ORISSA">26-ORISSA</option>
+							<option value="27-PUDUCHERRY">27-PUDUCHERRY</option>
+							<option value="28-PUNJAB">28-PUNJAB</option>
+							<option value="29-RAJASTHAN">29-RAJASTHAN</option>
+							<option value="30-SIKKIM">30-SIKKIM</option>
+							<option value="31-TAMIL NADU">31-TAMIL NADU</option>
+							<option value="32-TRIPURA">32-TRIPURA</option>
+							<option value="33-UTTAR PRADESH">33-UTTAR PRADESH</option>
+							<option value="34-UTTARAKHAND">34-UTTARAKHAND</option>
+							<option value="35-WEST BENGAL">35-WEST BENGAL</option>
+							<option value="36-TELANGANA">36-TELANGANA</option>
 						</select>
 						<span class="error-msg"></span>
 					</div>
@@ -1224,8 +1185,8 @@
 						<label>Nationality : <span>*</span></label>
 						<select th:field="*{nationality}">
 							<option value="">Select</option>
-							<option>Indian</option>
-							<option>Other</option>
+							<option value="Indian">Indian</option>
+							<option value="Other">Other</option>
 						</select>
 						<span class="error-msg"></span>
 					</div>
@@ -1262,7 +1223,7 @@
 
 				<div class="cat-main-grid">
 
-					<!-- LEFT : CATEGORY + EWS -->
+					<!--LEFT : CATEGORY + EWS-->
 					<div class="cat-left">
 
 						<div class="form-group">
@@ -1280,7 +1241,7 @@
 						</div>
 
 
-						<!-- EWS (initially hidden) -->
+						<!--EWS (initially hidden)-->
 						<div class="form-group" id="ewsSection" style="display:none;">
 							<label>EWS : <span>*</span></label>
 							<select th:field="*{ews}">
@@ -1293,24 +1254,38 @@
 
 					</div>
 
-					<!-- MIDDLE : SUB CATEGORY -->
+					<!--MIDDLE : SUB CATEGORY -->
 					<div class="cat-middle" id="obcSubCategory" style="display:none;">
 						<div class="checkbox-column" id="obcCategory">
-							<label><input type="checkbox" th:field="*{obc_sub_category}">Moran [NCL]</label>
-							<label><input type="checkbox" th:field="*{obc_sub_category}">Motak [NCL]</label>
-							<label><input type="checkbox" th:field="*{obc_sub_category}">Koch-Rajbanshi
+							<label><input type="checkbox" name="obc_sub_category" value="Moran [NCL]" th:checked="${webMaster.obc_sub_category != null
+								   and #strings.contains(webMaster.obc_sub_category,'Moran [NCL]')}">Moran
 								[NCL]</label>
-							<label><input type="checkbox" th:field="*{obc_sub_category}">Tai-Ahom
+							<label><input type="checkbox" name="obc_sub_category" value="Motak [NCL]" th:checked="${webMaster.obc_sub_category != null
+								   and #strings.contains(webMaster.obc_sub_category,'Motak [NCL]')}">Motak
 								[NCL]</label>
-							<label><input type="checkbox" th:field="*{obc_sub_category}">Chutia [NCL]</label>
-							<label><input type="checkbox" th:field="*{obc_sub_category}">TGLE [NCL]</label>
-							<label><input type="checkbox" th:field="*{obc_sub_category}">ExTG [NCL]</label>
-							<label><input type="checkbox" th:field="*{obc_sub_category}" id="obcNone">NONE</label>
+							<label><input type="checkbox" name="obc_sub_category" value="Koch-Rajbanshi [NCL]"
+									th:checked="${webMaster.obc_sub_category != null
+								   and #strings.contains(webMaster.obc_sub_category,'Koch-Rajbanshi [NCL]')}">Koch-Rajbanshi
+								[NCL]</label>
+							<label><input type="checkbox" name="obc_sub_category" value="Tai-Ahom [NCL]" th:checked="${webMaster.obc_sub_category != null
+								   and #strings.contains(webMaster.obc_sub_category,'Tai-Ahom [NCL]')}">Tai-Ahom
+								[NCL]</label>
+							<label><input type="checkbox" name="obc_sub_category" value="Chutia [NCL]" th:checked="${webMaster.obc_sub_category != null
+								   and #strings.contains(webMaster.obc_sub_category,'Chutia [NCL]')}">Chutia
+								[NCL]</label>
+							<label><input type="checkbox" name="obc_sub_category" value="TGLE [NCL]" th:checked="${webMaster.obc_sub_category != null
+								   and #strings.contains(webMaster.obc_sub_category,'TGLE [NCL]')}">TGLE
+								[NCL]</label>
+							<label><input type="checkbox" name="obc_sub_category" value="ExTG [NCL]" th:checked="${webMaster.obc_sub_category != null
+								   and #strings.contains(webMaster.obc_sub_category,'ExTG [NCL]')}">ExTG
+								[NCL]</label>
+							<label><input type="checkbox" name="obc_sub_category" id="obcNone" value="NONE" th:checked="${webMaster.obc_sub_category != null
+								   and #strings.contains(webMaster.obc_sub_category,'NONE')}">NONE</label>
 						</div>
 						<span class="error-msg" id="obcError"></span>
 					</div>
 
-					<!-- RIGHT : CGE TEXT + QUOTA -->
+					<!--RIGHT : CGE TEXT + QUOTA-->
 					<div class="cat-right">
 
 						<p class="cge-text">
@@ -1325,13 +1300,20 @@
 
 						<div class="cat-right">
 							<div class="quota-row" id="cgequota">
-								<label><input type="checkbox" th:field="*{cge_quota}">FFE</label>
-								<label><input type="checkbox" th:field="*{cge_quota}">EXD</label>
-								<label><input type="checkbox" th:field="*{cge_quota}">CGE</label>
-								<label><input type="checkbox" th:field="*{cge_quota}">NCC</label>
-								<label><input type="checkbox" th:field="*{cge_quota}">SPT</label>
-								<label><input type="checkbox" th:field="*{cge_quota}">PH</label>
-								<label><input type="checkbox" th:field="*{cge_quota}">NONE</label>
+								<label><input type="checkbox" name="cge_quota" value="FFE" th:checked="${webMaster.cge_quota != null 
+								 and #strings.contains(webMaster.cge_quota,'FFE')}">FFE</label>
+								<label><input type="checkbox" name="cge_quota" value="EXD" th:checked="${webMaster.cge_quota != null 
+								  and #strings.contains(webMaster.cge_quota,'EXD')}">EXD</label>
+								<label><input type="checkbox" name="cge_quota" value="CGE" th:checked="${webMaster.cge_quota != null 
+								   and #strings.contains(webMaster.cge_quota,'CGE')}">CGE</label>
+								<label><input type="checkbox" name="cge_quota" value="NCC" th:checked="${webMaster.cge_quota != null 
+								    and #strings.contains(webMaster.cge_quota,'NCC')}">NCC</label>
+								<label><input type="checkbox" name="cge_quota" value="SPT" th:checked="${webMaster.cge_quota != null 
+									 and #strings.contains(webMaster.cge_quota,'SPT')}">SPT</label>
+								<label><input type="checkbox" name="cge_quota" value="PH" th:checked="${webMaster.cge_quota != null 
+									  and #strings.contains(webMaster.cge_quota,'PH')}">PH</label>
+								<label><input type="checkbox" name="cge_quota" value="NONE" th:checked="${webMaster.cge_quota != null 
+									   and #strings.contains(webMaster.cge_quota,'NONE')}" id="noneQuota">NONE</label>
 							</div>
 							<span class="error-msg" id="quotaError"></span>
 						</div>
@@ -1342,10 +1324,10 @@
 			</div>
 
 
-			<!-- Specialization Details -->
+			Specialization Details
 			<div class="section">
 				<div class="section-title">Specialization Details</div>
-				<!-- Warning -->
+				<!--Warning -->
 				<p class="warning-text">Duplicate Specialization is not allowed</p>
 
 				<div class="spec-vertical">
@@ -1354,12 +1336,19 @@
 						<label>Specialization Preference 01 <span>*</span></label>
 						<select th:field="*{specialization_pref1}" class="spec-select">
 							<option value="">[SELECT]</option>
-							<option>B.Tech in Computer Science and Engineering (Artificial Intelligence and Machine
+							<option
+								value="B.Tech in Computer Science and Engineering (Artificial Intelligence and Machine Learning)">
+								B.Tech in Computer Science and Engineering (Artificial Intelligence and Machine
 								Learning)</option>
-							<option>B.Tech in Computer Science and Engineering (Artificial Intelligence)</option>
-							<option>B.Tech in Computer Science and Engineering (Cyber Security)</option>
-							<option>B.Tech in Computer Science and Engineering (Data Science)</option>
-							<option>B.Tech in Computer Science and Engineering (Internet of Things)</option>
+							<option value="B.Tech in Computer Science and Engineering (Artificial Intelligence)">B.Tech
+								in Computer Science and Engineering (Artificial Intelligence)
+							</option>
+							<option value="B.Tech in Computer Science and Engineering (Cyber Security)">B.Tech in
+								Computer Science and Engineering (Cyber Security)</option>
+							<option value="B.Tech in Computer Science and Engineering (Data Science)">B.Tech in Computer
+								Science and Engineering (Data Science)</option>
+							<option value="B.Tech in Computer Science and Engineering (Internet of Things)">B.Tech in
+								Computer Science and Engineering (Internet of Things)</option>
 						</select>
 						<small class="error-msg"></small>
 					</div>
@@ -1368,12 +1357,18 @@
 						<label>Specialization Preference 02 <span>*</span></label>
 						<select th:field="*{specialization_pref2}" class="spec-select">
 							<option value="">[SELECT]</option>
-							<option>B.Tech in Computer Science and Engineering (Artificial Intelligence and Machine
+							<option
+								value="B.Tech in Computer Science and Engineering (Artificial Intelligence and Machine Learning">
+								B.Tech in Computer Science and Engineering (Artificial Intelligence and Machine
 								Learning)</option>
-							<option>B.Tech in Computer Science and Engineering (Artificial Intelligence)</option>
-							<option>B.Tech in Computer Science and Engineering (Cyber Security)</option>
-							<option>B.Tech in Computer Science and Engineering (Data Science)</option>
-							<option>B.Tech in Computer Science and Engineering (Internet of Things)</option>
+							<option value="B.Tech in Computer Science and Engineering (Artificial Intelligence)">B.Tech
+								in Computer Science and Engineering (Artificial Intelligence)</option>
+							<option value="B.Tech in Computer Science and Engineering (Cyber Security)">B.Tech in
+								Computer Science and Engineering (Cyber Security)</option>
+							<option value="B.Tech in Computer Science and Engineering (Data Science)">B.Tech in Computer
+								Science and Engineering (Data Science)</option>
+							<option value="B.Tech in Computer Science and Engineering (Internet of Things)">B.Tech in
+								Computer Science and Engineering (Internet of Things)</option>
 						</select>
 						<small class="error-msg"></small>
 					</div>
@@ -1382,12 +1377,18 @@
 						<label>Specialization Preference 03 <span>*</span></label>
 						<select th:field="*{specialization_pref3}" class="spec-select">
 							<option value="">[SELECT]</option>
-							<option>B.Tech in Computer Science and Engineering (Artificial Intelligence and Machine
+							<option
+								value="B.Tech in Computer Science and Engineering (Artificial Intelligence and Machine Learning">
+								B.Tech in Computer Science and Engineering (Artificial Intelligence and Machine
 								Learning)</option>
-							<option>B.Tech in Computer Science and Engineering (Artificial Intelligence)</option>
-							<option>B.Tech in Computer Science and Engineering (Cyber Security)</option>
-							<option>B.Tech in Computer Science and Engineering (Data Science)</option>
-							<option>B.Tech in Computer Science and Engineering (Internet of Things)</option>
+							<option value="B.Tech in Computer Science and Engineering (Artificial Intelligence)">B.Tech
+								in Computer Science and Engineering (Artificial Intelligence)</option>
+							<option value="B.Tech in Computer Science and Engineering (Cyber Security)">B.Tech in
+								Computer Science and Engineering (Cyber Security)</option>
+							<option value="B.Tech in Computer Science and Engineering (Data Science)">B.Tech in Computer
+								Science and Engineering (Data Science)</option>
+							<option value="B.Tech in Computer Science and Engineering (Internet of Things)">B.Tech in
+								Computer Science and Engineering (Internet of Things)</option>
 						</select>
 						<small class="error-msg"></small>
 					</div>
@@ -1396,12 +1397,18 @@
 						<label>Specialization Preference 04 <span>*</span></label>
 						<select th:field="*{specialization_pref4}" class="spec-select">
 							<option value="">[SELECT]</option>
-							<option>B.Tech in Computer Science and Engineering (Artificial Intelligence and Machine
+							<option
+								value="B.Tech in Computer Science and Engineering (Artificial Intelligence and Machine Learning">
+								B.Tech in Computer Science and Engineering (Artificial Intelligence and Machine
 								Learning)</option>
-							<option>B.Tech in Computer Science and Engineering (Artificial Intelligence)</option>
-							<option>B.Tech in Computer Science and Engineering (Cyber Security)</option>
-							<option>B.Tech in Computer Science and Engineering (Data Science)</option>
-							<option>B.Tech in Computer Science and Engineering (Internet of Things)</option>
+							<option value="B.Tech in Computer Science and Engineering (Artificial Intelligence)">B.Tech
+								in Computer Science and Engineering (Artificial Intelligence)</option>
+							<option value="B.Tech in Computer Science and Engineering (Cyber Security)">B.Tech in
+								Computer Science and Engineering (Cyber Security)</option>
+							<option value="B.Tech in Computer Science and Engineering (Data Science)">B.Tech in Computer
+								Science and Engineering (Data Science)</option>
+							<option value="B.Tech in Computer Science and Engineering (Internet of Things)">B.Tech in
+								Computer Science and Engineering (Internet of Things)</option>
 						</select>
 						<small class="error-msg"></small>
 					</div>
@@ -1410,12 +1417,18 @@
 						<label>Specialization Preference 05 <span>*</span></label>
 						<select th:field="*{specialization_pref5}" class="spec-select">
 							<option value="">[SELECT]</option>
-							<option>B.Tech in Computer Science and Engineering (Artificial Intelligence and Machine
+							<option
+								value="B.Tech in Computer Science and Engineering (Artificial Intelligence and Machine Learning">
+								B.Tech in Computer Science and Engineering (Artificial Intelligence and Machine
 								Learning)</option>
-							<option>B.Tech in Computer Science and Engineering (Artificial Intelligence)</option>
-							<option>B.Tech in Computer Science and Engineering (Cyber Security)</option>
-							<option>B.Tech in Computer Science and Engineering (Data Science)</option>
-							<option>B.Tech in Computer Science and Engineering (Internet of Things)</option>
+							<option value="B.Tech in Computer Science and Engineering (Artificial Intelligence)">B.Tech
+								in Computer Science and Engineering (Artificial Intelligence)</option>
+							<option value="B.Tech in Computer Science and Engineering (Cyber Security)">B.Tech in
+								Computer Science and Engineering (Cyber Security)</option>
+							<option value="B.Tech in Computer Science and Engineering (Data Science)">B.Tech in Computer
+								Science and Engineering (Data Science)</option>
+							<option value="B.Tech in Computer Science and Engineering (Internet of Things)">B.Tech in
+								Computer Science and Engineering (Internet of Things)</option>
 						</select>
 						<small class="error-msg"></small>
 					</div>
@@ -1426,15 +1439,15 @@
 			<!-- ================= ELIGIBILITY DETAILS ================= -->
 			<div class="section eligibility-section">
 
-				<!-- SCTE -->
+				<!--SCTE-->
 				<div class="elig-row">
 					<p class="elig-question">
 						Are you Diploma holder in Engineering under State Council for Technical Education (SCTE) Assam?
 						<span class="req">*</span>
 					</p>
 
-					<label><input type="radio" th:field="*{diploma_holder_scte}">YES</label>
-					<label><input type="radio" th:field="*{diploma_holder_scte}">NO</label>
+					<label><input type="radio" th:field="*{diploma_holder_scte}" value="YES">YES</label>
+					<label><input type="radio" th:field="*{diploma_holder_scte}" value="NO">NO</label>
 					<small class="error-msg" id="scteError"></small>
 				</div>
 
@@ -1443,18 +1456,18 @@
 					Assam, is equivalent to Class XII (Science) pass for seeking admission.
 				</p>
 
-				<!-- Degree -->
+				<!--Degree-->
 				<div class="elig-row">
 					<p class="elig-question">
 						Are You Degree Holder (B.Sc)? <span class="req">*</span>
 					</p>
 
-					<label><input type="radio" th:field="*{degree}">YES</label>
-					<label><input type="radio" th:field="*{degree}">NO</label>
+					<label><input type="radio" th:field="*{degree}" value="YES">YES</label>
+					<label><input type="radio" th:field="*{degree}" value="NO">NO</label>
 					<small class="error-msg" id="degreeError"></small>
 				</div>
 
-				<!-- AHSEC -->
+				<!--AHSEC-->
 				<div class="elig-row">
 					<p class="elig-question">
 						Have you studied from Class-VII to X in Government School under SEBA and
@@ -1462,15 +1475,15 @@
 						under AHSEC ? (Govt. letter No. eFile No. 418252/1, dated 12-12-2023) <span class="req">*</span>
 					</p>
 
-					<label><input type="radio" th:field="*{ahsec}">YES</label>
-					<label><input type="radio" th:field="*{ahsec}">NO</label>
+					<label><input type="radio" th:field="*{ahsec}" value="YES">YES</label>
+					<label><input type="radio" th:field="*{ahsec}" value="NO">NO</label>
 					<small class="error-msg" id="ahsecError"></small>
 				</div>
 
 			</div>
 
 
-			<!-- ================= EDUCATION QUALIFICATIONS ================= -->
+			<!-- ================= EDUCATION QUALIFICATIONS =================--> 
 			<div class="section">
 
 				<div class="section-title">Education Qualifications : <span class="req">*</span></div>
@@ -1529,22 +1542,27 @@
 						<span class="subject-number">3.</span>
 
 						<div class="subj-options">
-							<label><input type="radio" th:field="*{hs_subject}">Chemistry</label>
-							<label><input type="radio" th:field="*{hs_subject}">Computer
+							<label><input type="radio" th:field="*{hs_subject}" value="Chemistry">Chemistry</label>
+							<label><input type="radio" th:field="*{hs_subject}" value="Computer Science">Computer
 								Science</label>
-							<label><input type="radio" th:field="*{hs_subject}">Electronics</label>
-							<label><input type="radio" th:field="*{hs_subject}">Instrumentation Technology</label>
-							<label><input type="radio" th:field="*{hs_subject}">Biology</label>
-							<label><input type="radio" th:field="*{hs_subject}">Informatics practices</label>
-							<label><input type="radio" th:field="*{hs_subject}">Bio-technology</label>
-							<label><input type="radio" th:field="*{hs_subject}">Technical
+							<label><input type="radio" th:field="*{hs_subject}" value="Electronics">Electronics</label>
+							<label><input type="radio" th:field="*{hs_subject}"
+									value="Instrumentation Technology">Instrumentation Technology</label>
+							<label><input type="radio" th:field="*{hs_subject}" value="Biology">Biology</label>
+							<label><input type="radio" th:field="*{hs_subject}"
+									value="Informatics practices">Informatics practices</label>
+							<label><input type="radio" th:field="*{hs_subject}"
+									value="Bio-technology">Bio-technology</label>
+							<label><input type="radio" th:field="*{hs_subject}"
+									value="Technical Vocational subject">Technical
 								Vocational subject</label>
-							<label><input type="radio" th:field="*{hs_subject}">Agriculture</label>
-							<label><input type="radio" th:field="*{hs_subject}">Engineering
+							<label><input type="radio" th:field="*{hs_subject}" value="Agriculture">Agriculture</label>
+							<label><input type="radio" th:field="*{hs_subject}" value="Engineering Graphics">Engineering
 								Graphics</label>
-							<label><input type="radio" th:field="*{hs_subject}">Business
+							<label><input type="radio" th:field="*{hs_subject}" value="Business Studies">Business
 								Studies</label>
-							<label><input type="radio" th:field="*{hs_subject}">Entrepreneurship</label>
+							<label><input type="radio" th:field="*{hs_subject}"
+									value="Entrepreneurship">Entrepreneurship</label>
 						</div>
 					</div>
 				</div>
@@ -1553,17 +1571,17 @@
 			</div>
 
 
-			<!-- ================= JEE DETAILS SECTION ================= -->
+			 <!--================= JEE DETAILS SECTION ================= -->
 			<div class="section jee-section">
 
 				<p class="jee-question">
 					Are You JEE Rank Holder? <span class="req">*</span>
-					<label><input type="radio" th:field="*{jeeHolder}">YES</label>
-					<label><input type="radio" th:field="*{jeeHolder}">NO</label>
+					<label><input type="radio" th:field="*{jeeHolder}" value="YES">YES</label>
+					<label><input type="radio" th:field="*{jeeHolder}" value="NO">NO</label>
 					<small class="error-msg" id="jeeHolderError"></small>
 				</p>
 
-				<div class="jee-row">
+				<div class="jee-row" id="jeeDetails">
 					<div class="jee-field">
 						<label>Enter Your JEE Rank <span>*</span></label><br>
 						<input type="text" th:field="*{jeeRank}">
@@ -1589,12 +1607,12 @@
 
 				<div class="exam-radio">
 					<label>Are You CEE Rank Holder? <span>*</span></label>
-					<input type="radio" th:field="*{ceeHolder}">YES
-					<input type="radio" th:field="*{ceeHolder}">NO
+					<input type="radio" th:field="*{ceeHolder}" value="YES">YES
+					<input type="radio" th:field="*{ceeHolder}" value="NO">NO
 					<small class="error-msg" id="ceeHolderError"></small>
 				</div>
 
-				<div class="exam-row">
+				<div class="exam-row" id="ceeDetails">
 					<div class="exam-field">
 						<label>Enter Your CEE Rank <span>*</span></label>
 						<input type="text" th:field="*{ceeRank}">
@@ -1621,7 +1639,7 @@
 
 				<div class="upload-section">
 
-					<!-- Photograph -->
+			 <!--Photograph -->
 					<div class="upload-row">
 						<div class="upload-instructions">
 							<h4>Instruction For Photograph:</h4>
@@ -1632,15 +1650,17 @@
 
 						<div class="upload-box">
 							<label>
-								<img src="photo-placeholder.png" alt="Photograph">
+								<img th:if="${webMaster.photo != null}"
+									th:src="@{'/uploads/photos/' + ${webMaster.photo}}" width="120">
+
 								<span>Click here</span>
-								<input type="file" th:field="*{photo}" hidden>
+								<input type="file" name="photo" hidden>
 								<small class="error-msg" id="photoError"></small>
 							</label>
 						</div>
 					</div>
 
-					<!-- Signature -->
+			<!--Signature--> 
 					<div class="upload-row">
 						<div class="upload-instructions">
 							<h4>Instruction For Signature:</h4>
@@ -1651,9 +1671,10 @@
 
 						<div class="upload-box">
 							<label>
-								<img src="sign-placeholder.png" alt="Signature">
+								<img th:if="${webMaster.signature != null}"
+									th:src="@{'/uploads/signatures/' + ${webMaster.signature}}" width="120">
 								<span>Click here</span>
-								<input type="file" th:field="*{signature}" hidden>
+								<input type="file" name="signature" hidden>
 								<small class="error-msg" id="signatureError"></small>
 							</label>
 						</div>
@@ -1661,7 +1682,7 @@
 				</div>
 			</div>
 
-			<!-- Declaration -->
+			<!--Declaration--> 
 			<div class="exam-section declaration-section">
 
 				<h3 class="declaration-title">Candidate's Declaration:</h3>
@@ -1669,7 +1690,7 @@
 				<div class="declaration-content">
 
 					<label class="declaration-line">
-						<input type="checkbox" th:field="*{declaration}">
+						<input type="checkbox" th:field="*{declaration}" value="Declaration">
 						I declare that the entries in the Online Application Form have been filled up and the
 						entries made are correct as per my documents and to the best of my knowledge and belief.
 						I have verified my eligibility criteria from information brochure. I fulfilled the
@@ -1696,10 +1717,8 @@
 
 			</div>
 
-
-
 			<div class="btn-row">
-				<button type="submit">Save & Continue</button>
+				<button type="submit">Update & Continue</button>
 			</div>
 
 		</form>
@@ -1730,47 +1749,29 @@
 		</div>
 	</footer>
 
-	<div th:if="${registrationDone}" class="toast success-toast" id="successToast">
-		<div class="toast-icon">✔</div>
-		<div class="toast-content">
-			<strong>Login Successful</strong>
-		</div>
-	</div>
-
-
-
-	<script>
-		setTimeout(() => {
-			const toast = document.getElementById("successToast");
-			if (toast) {
-				toast.style.transition = "0.8s ease";
-				toast.style.opacity = "0";
-				toast.style.transform = "translateX(40px)";
-				setTimeout(() => toast.remove(), 500);
-			}
-		}, 3000);
-	</script>
 
 	<!--Unreserved EWS Category-->
 	<script>
 		document.addEventListener("DOMContentLoaded", function () {
-
-			const categorySelect = document.getElementById("category");
+			const categorySelect = document.querySelector("select[name='category']");
 			const ewsSection = document.getElementById("ewsSection");
-			const ewsSelect = document.getElementById("ews");
 
-			categorySelect.addEventListener("change", function () {
-
-				if (this.value === "UNRESERVED") {
-					// Unreserved → show EWS
+			function toggleEws() {
+				if (categorySelect.value === "UNRESERVED") {
 					ewsSection.style.display = "block";
 				} else {
-					// Other categories → hide EWS
 					ewsSection.style.display = "none";
-					ewsSelect.value = ""; // reset selection
+					// optional: reset EWS value
+					const ewsSelect = ewsSection.querySelector("select");
+					if (ewsSelect) ewsSelect.value = "";
 				}
-			});
+			}
 
+			// 🔁 on change
+			categorySelect.addEventListener("change", toggleEws);
+
+			// 🔁 on edit page load (VERY IMPORTANT)
+			toggleEws();
 		});
 	</script>
 
@@ -1805,8 +1806,12 @@
 				obcSubCategory.style.pointerEvents = "auto";
 			}
 
-			// Page load la default disable
-			disableobcSubCategory();
+					// Page load la category check kara
+			if (categorySelect.value.includes("OBC")) {
+			    enableobcSubCategory();
+			} else {
+			    disableobcSubCategory();
+			}
 
 			// Category change zala ki
 			categorySelect.addEventListener("change", function () {
@@ -1821,25 +1826,29 @@
 
 			// ==================NONE checkbox logic================== 
 
-			noneCheckbox.addEventListener("change", function () {
+			function handleNoneLogic() {
 
-				if (this.checked) {
-					// NONE selected
-					otherCheckboxes.forEach(cb => {
-						cb.checked = false;
-						cb.disabled = true;
-						cb.parentElement.classList.add("obc-disabled");
-					});
-				} else {
-					// NONE unselected
-					otherCheckboxes.forEach(cb => {
-						cb.disabled = false;
-						cb.parentElement.classList.remove("obc-disabled");
-					});
-				}
+			    if (noneCheckbox.checked) {
+			        otherCheckboxes.forEach(cb => {
+			            cb.checked = false;
+			            cb.disabled = true;
+			            cb.parentElement.classList.add("obc-disabled");
+			        });
+			    } else {
+			        otherCheckboxes.forEach(cb => {
+			            cb.disabled = false;
+			            cb.parentElement.classList.remove("obc-disabled");
+			        });
+			    }
+			}
 
+			// 🔥 IMPORTANT – page load ला run कर
+			handleNoneLogic();
+
+			// change event
+			noneCheckbox.addEventListener("change", handleNoneLogic);
 			});
-		});
+
 	</script>
 
 
@@ -1848,15 +1857,23 @@
 		document.addEventListener("DOMContentLoaded", function () {
 
 			const selects = document.querySelectorAll(".spec-select");
+			const warning = document.querySelector(".warning-text");
 
-			function updateOptions() {
+			function resetAll() {
+				selects.forEach(select => {
+					select.value = "";
+				});
+				warning.style.display = "none";
+				updateDisabledOptions();
+			}
 
-				// Collect all selected values
+			function updateDisabledOptions() {
+
+				// collect selected values
 				const selectedValues = Array.from(selects)
-					.map(select => select.value)
-					.filter(val => val !== "[SELECT]" && val !== "");
+					.map(s => s.value)
+					.filter(v => v !== "");
 
-				// Update options in each dropdown
 				selects.forEach(currentSelect => {
 
 					Array.from(currentSelect.options).forEach(option => {
@@ -1865,23 +1882,49 @@
 							selectedValues.includes(option.value) &&
 							option.value !== currentSelect.value
 						) {
-							option.disabled = true;   // blur / disable
+							option.disabled = true;   // 🔒 blur / unselectable
 						} else {
-							option.disabled = false;  // enable
+							option.disabled = false;  // 🔓 selectable
 						}
 
 					});
-
 				});
 			}
 
-			// change event
+			function handleChange() {
+
+				const values = [];
+
+				selects.forEach(select => {
+					if (select.value !== "") {
+						values.push(select.value);
+					}
+				});
+
+				// duplicate check
+				const hasDuplicate = values.some(
+					(val, index) => values.indexOf(val) !== index
+				);
+
+				if (hasDuplicate) {
+					// ❌ duplicate → reset everything
+					resetAll();
+					warning.style.display = "block";
+				} else {
+					// ✅ no duplicate → disable selected options elsewhere
+					warning.style.display = "none";
+					updateDisabledOptions();
+				}
+			}
+
 			selects.forEach(select => {
-				select.addEventListener("change", updateOptions);
+				select.addEventListener("change", handleChange);
 			});
 
 		});
 	</script>
+
+
 
 	<!--CGE QUOTA NONE-->
 	<script>
@@ -1914,6 +1957,36 @@
 		});
 	</script>
 
+	<!-- FFE / NCC NONE logic -->
+	<script>
+		document.addEventListener("DOMContentLoaded", function () {
+
+			const noneCheckbox = document.getElementById("ffeNone");
+			const otherCheckboxes = document.querySelectorAll(
+				'input[name="ffe_quota"]:not(#ffeNone)'
+			);
+
+			noneCheckbox.addEventListener("change", function () {
+
+				if (this.checked) {
+					otherCheckboxes.forEach(cb => {
+						cb.checked = false;
+						cb.disabled = true;
+						cb.parentElement.classList.add("disabled-blur");
+					});
+				} else {
+					otherCheckboxes.forEach(cb => {
+						cb.disabled = false;
+						cb.parentElement.classList.remove("disabled-blur");
+					});
+				}
+
+			});
+
+		});
+	</script>
+
+
 	<!--Auto Percentage Calculate-->
 	<script>
 		function calculatePercentage(obtainedName, maxName, percentName) {
@@ -1945,470 +2018,145 @@
 	</script>
 
 
-
-	<!-- Validation -->
-
+	<!--OBC sub category and CGEQuata None hide show -->
 	<script>
-		document.getElementById("applicationForm").addEventListener("submit", function (e) {
+		document.addEventListener("DOMContentLoaded", function () {
 
-			let isValid = true;
+			/* ===== NONE CHECKBOX LOGIC : OBC ===== */
+			const obcNone = document.getElementById("obcNone");
 
-			/* ===== HELPER FUNCTIONS ===== */
-			function showError(input, message) {
-				const error = input.parentElement.querySelector(".error-msg");
-				if (error) error.innerText = message;
-				input.classList.add("error");
-				input.classList.remove("success");
-				isValid = false;
-			}
-
-			function showSuccess(input) {
-				const error = input.parentElement.querySelector(".error-msg");
-				if (error) error.innerText = "";
-				input.classList.remove("error");
-				input.classList.add("success");
-			}
-
-			/* ===== BASIC DETAILS ===== */
-			const cname = document.getElementById("cname");
-			cname.value.trim() === "" ? showError(cname, "Please enter candidate name") : showSuccess(cname);
-
-			const father = document.getElementById("fathername");
-			father.value.trim() === "" ? showError(father, "Please enter father's name") : showSuccess(father);
-
-			const mother = document.getElementById("mothername");
-			mother.value.trim() === "" ? showError(mother, "Please enter mother's name") : showSuccess(mother);
-
-			const dob = document.getElementById("dob");
-			dob.value === "" ? showError(dob, "Please select date of birth") : showSuccess(dob);
-
-			const age = document.getElementById("age");
-			age.value.trim() === "" ? showError(age, "Please enter age") : showSuccess(age);
-
-			/* ===== GENDER ===== */
-			const genderChecked = document.querySelector('input[name="gender"]:checked');
-			const genderError = document.getElementById("genderError");
-			if (!genderChecked) {
-				genderError.innerText = "Please select gender";
-				isValid = false;
-			} else genderError.innerText = "";
-
-			/* ===== RESIDENT ===== */
-			const residentChecked = document.querySelector('input[name="per_resident"]:checked');
-			const residentError = document.getElementById("residentError");
-			if (!residentChecked) {
-				residentError.innerText = "Please select resident status";
-				isValid = false;
-			} else residentError.innerText = "";
-
-			/* ===== ADDRESS ===== */
-			const address1 = document.getElementById("addressLine1");
-			address1.value.trim() === "" ? showError(address1, "Please enter address") : showSuccess(address1);
-
-			/* ===== Pincode ===== */
-			const pincode = document.getElementById("pincode");
-			!/^[0-9]{6}$/.test(pincode.value) ? showError(pincode, "Enter valid 6 digit pincode") : showSuccess(pincode);
-
-			/* ===== city ===== */
-			const city = document.getElementById("city");
-			if (city.value.trim() === "") {
-				showError(city, "Please enter city");
-			} else {
-				showSuccess(city);
-			}
-
-			/* ===== District ===== */
-			const district = document.getElementById("district");
-			if (district.value.trim() === "") {
-				showError(district, "Please enter district");
-			} else {
-				showSuccess(district);
-			}
-
-			/* ===== State ===== */
-			const state = document.getElementById("state");
-			if (state.value === "") {
-				showError(state, "Please select state");
-			} else {showSuccess(state);}
-
-			/* ===== Nationality ===== */
-			const nationality = document.getElementById("nationality");
-			if (nationality.value === "") {
-				showError(nationality, "Please select nationality");
-			} else {
-				showSuccess(nationality);
-			}
-
-			/* ===== STD Code ===== */
-			const stdCode = document.getElementById("stdcode");
-			if (stdcode.value.trim() === "") {
-				showError(stdcode, "Enter STD code");
-			} else {
-				showSuccess(stdcode);
-			}
-
-			/* ===== Telephone ===== */
-			const telephone = document.getElementById("telephoneno");
-			if (telephoneno.value.trim() === "") {
-				showError(telephoneno, "Enter telephone number");
-			} else {
-				showSuccess(telephoneno);
-			}
-
-			/* ===== Category ===== */
-			const category = document.getElementById("category");
-			if (category.value.trim() == "") {
-				showError(category, "Please Select Category");
-			} else {
-				showSuccess(category);
-			}
-
-			/* ===== EWS ===== */
-			const ews = document.getElementById("ews");
-			if (ews.value.trim() == "") {
-				showError(ews, "Please select YES or No");
-			} else {
-				showSuccess(ews);
-			}
-
-			/* ===== OBC SUB CATEGORY ===== */
-			const obcSection = document.getElementById("obcSubCategory");
-			const obcChecked = document.querySelectorAll('input[name="obc_sub_category"]:checked');
-			const obcError = document.getElementById("obcError");
-
-			if (obcSection.style.display !== "none" && obcChecked.length === 0) {
-				obcError.innerText = "Please select at least one OBC sub-category";
-				isValid = false;
-			} else obcError.innerText = "";
-
-			/* ===== CGE / QUOTA ===== */
-			const quotaChecked = document.querySelectorAll('input[name="cge_quota"]:checked');
-			const quotaError = document.getElementById("quotaError");
-
-			if (quotaChecked.length === 0) {
-				quotaError.innerText = "Please select at least one quota option";
-				isValid = false;
-			} else quotaError.innerText = "";
-
-			/* ===== SPECIALIZATION ===== */
-			const specs = [
-				document.getElementById("spec1"),
-				document.getElementById("spec2"),
-				document.getElementById("spec3"),
-				document.getElementById("spec4"),
-				document.getElementById("spec5")
-			];
-
-			let values = [];
-
-			specs.forEach((select, i) => {
-				const error = select.parentElement.querySelector(".error-msg");
-				if (select.value === "") {
-					error.innerText = "Please select specialization preference " + (i + 1);
-					isValid = false;
-				} else {
-					error.innerText = "";
-					values.push(select.value);
-				}
-			});
-
-			if (new Set(values).size !== values.length) {
-				specs.forEach(s => {
-					s.parentElement.querySelector(".error-msg").innerText =
-						"Duplicate specialization is not allowed";
-				});
-				isValid = false;
-			}
-
-			/* ===== ELIGIBILITY VALIDATION ===== */
-
-			// SCTE
-			const scteChecked = document.querySelector('input[name="diploma_holder_scte"]:checked');
-			const scteError = document.getElementById("scteError");
-
-			if (!scteChecked) {
-				scteError.innerText = "Please select YES or NO";
-				isValid = false;
-			} else {
-				scteError.innerText = "";
-			}
-
-			// Degree
-			const degreeChecked = document.querySelector('input[name="degree"]:checked');
-			const degreeError = document.getElementById("degreeError");
-
-			if (!degreeChecked) {
-				degreeError.innerText = "Please select YES or NO";
-				isValid = false;
-			} else {
-				degreeError.innerText = "";
-			}
-
-			// AHSEC
-			const ahsecChecked = document.querySelector('input[name="ahsec"]:checked');
-			const ahsecError = document.getElementById("ahsecError");
-
-			if (!ahsecChecked) {
-				ahsecError.innerText = "Please select YES or NO";
-				isValid = false;
-			} else {
-				ahsecError.innerText = "";
-			}
-
-
-			/* ===== EDUCATION QUALIFICATION ===== */
-
-			function validateEduRow(ids, label) {
-				let rowValid = true;
-
-				ids.forEach(id => {
-					const input = document.getElementById(id);
-					if (input.value.trim() === "") {
-						input.classList.add("error");
-						rowValid = false;
-					} else {
-						input.classList.remove("error");
+			if (obcNone) {
+				obcNone.addEventListener("change", function () {
+					if (this.checked) {
+						document.querySelectorAll('input[name="obc_sub_category"]').forEach(cb => {
+							if (cb !== this) cb.checked = false;
+						});
 					}
 				});
-
-				return rowValid;
 			}
 
-			// HSLC (10th)
-			const hslcValid = validateEduRow([
-				"hslc_institute",
-				"hslc_board",
-				"hslc_subject",
-				"hslc_passing_year",
-				"hslc_marks_obtained",
-				"hslc_max_marks"
-			], "HSLC");
+			/* ===== NONE CHECKBOX LOGIC : CGE QUOTA ===== */
+			const noneQuota = document.getElementById("noneQuota");
 
-			// HS (10+2)
-			const hsValid = validateEduRow([
-				"hs_institute",
-				"hs_board",
-				"hs_subject",
-				"hs_passing_year",
-				"hs_marks_obtained",
-				"hs_max_marks"
-			], "HS");
-
-			const educationError = document.getElementById("educationError");
-
-			if (!hslcValid || !hsValid) {
-				educationError.innerText = "Please fill all Education Qualification details.";
-				isValid = false;
-			} else {
-				educationError.innerText = "";
+			if (noneQuota) {
+				noneQuota.addEventListener("change", function () {
+					if (this.checked) {
+						document.querySelectorAll('input[name="cge_quota"]').forEach(cb => {
+							if (cb !== this) cb.checked = false;
+						});
+					}
+				});
 			}
 
-
-			/* ===== HS SUBJECT (10+2) VALIDATION ===== */
-
-			const hsSubjectChecked = document.querySelector('input[name="hs_subject"]:checked');
-			const hsSubjectError = document.getElementById("hsSubjectError");
-
-			if (!hsSubjectChecked) {
-				hsSubjectError.innerText = "Please select one subject of 10+2";
-				isValid = false;
-			} else {
-				hsSubjectError.innerText = "";
-			}
-
-			/* ===== JEE DETAILS VALIDATION ===== */
-
-			const jeeChecked = document.querySelector('input[name="jeeHolder"]:checked');
-			const jeeHolderError = document.getElementById("jeeHolderError");
-
-			const jeeRank = document.querySelector('input[name="jeeRank"]');
-			const jeeScore = document.querySelector('input[name="jeeScore"]');
-			const jeeAppNo = document.querySelector('input[name="jeeAppNo"]');
-
-			const jeeRankError = document.getElementById("jeeRankError");
-			const jeeScoreError = document.getElementById("jeeScoreError");
-			const jeeAppError = document.getElementById("jeeAppError");
-
-			if (!jeeChecked) {
-				jeeHolderError.innerText = "Please select YES or NO";
-				isValid = false;
-			} else {
-				jeeHolderError.innerText = "";
-
-				// If YES → all fields mandatory
-				if (jeeChecked.value === "YES") {
-
-					if (jeeRank.value.trim() === "") {
-						jeeRankError.innerText = "Please enter JEE rank";
-						isValid = false;
-					} else jeeRankError.innerText = "";
-
-					if (jeeScore.value.trim() === "") {
-						jeeScoreError.innerText = "Please enter JEE score";
-						isValid = false;
-					} else jeeScoreError.innerText = "";
-
-					if (jeeAppNo.value.trim() === "") {
-						jeeAppError.innerText = "Please enter JEE application number";
-						isValid = false;
-					} else jeeAppError.innerText = "";
-
-				}
-
-				// If NO → clear errors
-				if (jeeChecked.value === "NO") {
-					jeeRankError.innerText = "";
-					jeeScoreError.innerText = "";
-					jeeAppError.innerText = "";
-				}
-			}
-
-
-			/* ===== CEE DETAILS VALIDATION ===== */
-
-			const ceeChecked = document.querySelector('input[name="ceeHolder"]:checked');
-			const ceeHolderError = document.getElementById("ceeHolderError");
-
-			const ceeRank = document.querySelector('input[name="ceeRank"]');
-			const ceeScore = document.querySelector('input[name="ceeScore"]');
-			const ceeAppNo = document.querySelector('input[name="ceeAppNo"]');
-
-			const ceeRankError = document.getElementById("ceeRankError");
-			const ceeScoreError = document.getElementById("ceeScoreError");
-			const ceeAppError = document.getElementById("ceeAppError");
-
-			if (!ceeChecked) {
-				ceeHolderError.innerText = "Please select YES or NO";
-				isValid = false;
-			} else {
-				ceeHolderError.innerText = "";
-
-				// If YES → all fields mandatory
-				if (ceeChecked.value === "YES") {
-
-					if (ceeRank.value.trim() === "") {
-						ceeRankError.innerText = "Please enter CEE rank";
-						isValid = false;
-					} else ceeRankError.innerText = "";
-
-					if (ceeScore.value.trim() === "") {
-						ceeScoreError.innerText = "Please enter CEE score";
-						isValid = false;
-					} else ceeScoreError.innerText = "";
-
-					if (ceeAppNo.value.trim() === "") {
-						ceeAppError.innerText = "Please enter CEE application number";
-						isValid = false;
-					} else ceeAppError.innerText = "";
-
-				}
-
-				// If NO → clear errors
-				if (ceeChecked.value === "NO") {
-					ceeRankError.innerText = "";
-					ceeScoreError.innerText = "";
-					ceeAppError.innerText = "";
-				}
-			}
-
-			/* ===== PHOTO & SIGNATURE VALIDATION ===== */
-
-			const photoInput = document.querySelector('input[name="photo"]');
-			const signInput = document.querySelector('input[name="signature"]');
-
-			const photoError = document.getElementById("photoError");
-			const signError = document.getElementById("signatureError");
-
-			/* ===== PHOTO ===== */
-			if (!photoInput.files.length) {
-				photoError.innerText = "Please upload photograph";
-				isValid = false;
-			} else {
-				const photoFile = photoInput.files[0];
-
-				// size check (35 KB)
-				if (photoFile.size > 35 * 1024) {
-					photoError.innerText = "Photograph size must be less than 35 KB";
-					isValid = false;
-				} else {
-					const img = new Image();
-					img.src = URL.createObjectURL(photoFile);
-
-					img.onload = function () {
-						if (
-							img.height < 250 || img.height > 320 ||
-							img.width < 150 || img.width > 220
-						) {
-							photoError.innerText =
-								"Photograph dimensions must be 250–320 px height & 150–220 px width";
-							isValid = false;
-						} else {
-							photoError.innerText = "";
-						}
-					};
-				}
-			}
-
-			/* ===== SIGNATURE ===== */
-			if (!signInput.files.length) {
-				signError.innerText = "Please upload signature";
-				isValid = false;
-			} else {
-				const signFile = signInput.files[0];
-
-				// size check (30 KB)
-				if (signFile.size > 30 * 1024) {
-					signError.innerText = "Signature size must be less than 30 KB";
-					isValid = false;
-				} else {
-					const img = new Image();
-					img.src = URL.createObjectURL(signFile);
-
-					img.onload = function () {
-						if (
-							img.height < 100 || img.height > 180 ||
-							img.width < 150 || img.width > 220
-						) {
-							signError.innerText =
-								"Signature dimensions must be 100–180 px height & 150–220 px width";
-							isValid = false;
-						} else {
-							signError.innerText = "";
-						}
-					};
-				}
-			}
-
-			/* ===== DECLARATION ===== */
-			const declaration = document.getElementById("declaration");
-			const declarationError = document.getElementById("declarationError");
-
-			if (!declaration.checked) {
-				declarationError.innerText = "Please accept the declaration to proceed";
-				isValid = false;
-			} else {
-				declarationError.innerText = "";
-			}
-
-
-			/* ===== FINAL STOP ===== */
-			if (!isValid) e.preventDefault();
-		});
-
-		/* ===== NONE CHECKBOX LOGIC ===== */
-		document.getElementById("obcNone").addEventListener("change", function () {
-			document.querySelectorAll('input[name="obc_sub_category"]').forEach(cb => {
-				if (cb !== this) cb.checked = false;
-			});
-		});
-
-		document.getElementById("noneQuota").addEventListener("change", function () {
-			document.querySelectorAll('input[name="cge_quota"]').forEach(cb => {
-				if (cb !== this) cb.checked = false;
-			});
 		});
 	</script>
 
+
+	<!--===== JEE & CEE HIDE SHOW =====-->
+	<script>
+		document.addEventListener("DOMContentLoaded", function () {
+
+			/* ========= JEE ========= */
+			const jeeRadios = document.querySelectorAll('input[name="jeeHolder"]');
+			const jeeDetails = document.getElementById("jeeDetails");
+
+			function toggleJee() {
+				const selected = document.querySelector('input[name="jeeHolder"]:checked');
+				if (selected && selected.value === "YES") {
+					jeeDetails.style.display = "flex";
+				} else {
+					jeeDetails.style.display = "none";
+					jeeDetails.querySelectorAll("input").forEach(i => i.value = "");
+				}
+			}
+
+			jeeRadios.forEach(r => r.addEventListener("change", toggleJee));
+			toggleJee(); // 🔥 edit page support
+
+
+			/* ========= CEE ========= */
+			const ceeRadios = document.querySelectorAll('input[name="ceeHolder"]');
+			const ceeDetails = document.getElementById("ceeDetails");
+
+			function toggleCee() {
+				const selected = document.querySelector('input[name="ceeHolder"]:checked');
+				if (selected && selected.value === "YES") {
+					ceeDetails.style.display = "flex";
+				} else {
+					ceeDetails.style.display = "none";
+					ceeDetails.querySelectorAll("input").forEach(i => i.value = "");
+				}
+			}
+
+			ceeRadios.forEach(r => r.addEventListener("change", toggleCee));
+			toggleCee(); // 🔥 edit page support
+
+		});
+	</script>
+
+
+
+	<!--CGE NONE HIE SHOW-->
+	<script>
+		document.addEventListener("DOMContentLoaded", function () {
+
+			const noneCheckbox = document.getElementById("noneQuota");
+
+			if (!noneCheckbox) return; // safety
+
+			const otherCheckboxes = document.querySelectorAll(
+				'#cgequota input[name="cge_quota"]:not(#noneQuota)'
+			);
+
+			function applyNoneLogic() {
+				if (noneCheckbox.checked) {
+					otherCheckboxes.forEach(cb => {
+						cb.checked = false;
+						cb.disabled = true;
+						cb.parentElement.classList.add("disabled-blur");
+					});
+				} else {
+					otherCheckboxes.forEach(cb => {
+						cb.disabled = false;
+						cb.parentElement.classList.remove("disabled-blur");
+					});
+				}
+			}
+
+			// 🔹 page load (FOR EDIT FORM important)
+			applyNoneLogic();
+
+			// 🔹 change event
+			noneCheckbox.addEventListener("change", applyNoneLogic);
+
+		});
+	</script>
+	
+	<!--Auto Age Calculate-->
+	<script>
+	document.getElementById("dob").addEventListener("change", function () {
+
+	    const dobValue = this.value;
+	    if (!dobValue) return;
+
+	    const dob = new Date(dobValue);
+
+	    // 1st January 2026
+	    const referenceDate = new Date("2026-01-01");
+
+	    let age = referenceDate.getFullYear() - dob.getFullYear();
+
+	    const monthDiff = referenceDate.getMonth() - dob.getMonth();
+	    const dayDiff = referenceDate.getDate() - dob.getDate();
+
+	    // Adjust age if birthday not completed before Jan 1
+	    if (monthDiff < 0 || (monthDiff === 0 && dayDiff < 0)) {
+	        age--;
+	    }
+
+	    document.getElementById("age").value = age;
+	});
+	</script>
 
 
 </body>

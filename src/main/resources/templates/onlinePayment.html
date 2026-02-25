@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Payment Button</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .payment-card {
+            background: #fff;
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+            text-align: center;
+            width: 320px;
+        }
+
+        .payment-card h2 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .payment-card p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .pay-btn {
+            background: linear-gradient(135deg, #28a745, #218838);
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+            padding: 12px 28px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            width: 100%;
+        }
+
+        .pay-btn:hover {
+            background: linear-gradient(135deg, #218838, #1e7e34);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+        }
+
+        .pay-btn:active {
+            transform: translateY(0);
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .pay-btn:disabled {
+            background: #aaa;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="payment-card">
+    <h2>Application Fee</h2>
+    <p>Amount to Pay: <strong>₹500</strong></p>
+
+    <button class="pay-btn" onclick="makePayment()">
+        💳 Pay Now
+    </button>
+</div>
+
+<script>
+    function makePayment() {
+        alert("Payment gateway will open here.");
+
+        // demo purpose: payment successful
+        document.querySelector(".pay-btn").innerText = "Payment Completed";
+        document.querySelector(".pay-btn").disabled = true;
+    }
+</script>
+
+</body>
+</html>

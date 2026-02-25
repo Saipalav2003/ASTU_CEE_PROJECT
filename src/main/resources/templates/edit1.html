@@ -1,0 +1,2096 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<title>Review / Edit Form</title>
+	<link rel="icon" type="image/png" href="/images/favicon.png">
+	<link rel="stylesheet" href="style.css">
+	<style>
+		body {
+			margin: 0;
+			font-family: "Segoe UI", Arial, sans-serif;
+			background: #f4f6f8;
+			color: #2c3e50;
+		}
+
+		/* ================= HEADER ================= */
+		.header {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			padding: 8px 60px;
+			background: #1f3c58;
+			color: white;
+			box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+			animation: headerSlide 0.8s ease-out;
+		}
+
+		.astu-logo {
+			height: 45px;
+			padding: 6px;
+			background: white;
+			border-radius: 50%;
+		}
+
+		.header img {
+			height: 45px;
+			width: auto;
+		}
+
+
+		.header-text h2 {
+			margin: 0;
+			font-size: 20px;
+			line-height: 1.2;
+			text-align: left;
+		}
+
+		.sub-text {
+			margin-top: 6px;
+			/* 👈 HE MAIN CHANGE */
+			font-size: 13px;
+			opacity: 0.9;
+		}
+
+
+		@keyframes headerSlide {
+			from {
+				opacity: 0;
+				transform: translateY(-20px);
+			}
+
+			to {
+				opacity: 1;
+				transform: translateY(0);
+			}
+		}
+
+		.logo {
+			font-size: 20px;
+			font-weight: 600;
+			display: flex;
+			align-items: center;
+			gap: 6px;
+		}
+
+
+		.nav {
+			display: flex;
+			align-items: center;
+			gap: 22px;
+		}
+
+		.nav a {
+			color: white;
+			font-size: 14px;
+			opacity: 0.9;
+			transition: all 0.3s ease;
+			text-decoration: none;
+		}
+
+		.nav a:hover {
+			opacity: 1;
+			text-decoration: none;
+		}
+
+		.btn-apply {
+			padding: 7px 18px;
+			background: #f1c40f;
+			border-radius: 20px;
+			color: #2c3e50;
+			font-weight: 600;
+		}
+
+		.btn-apply:hover {
+			transform: translateY(-3px);
+			box-shadow: 0 8px 20px rgba(241, 196, 15, 0.35);
+		}
+
+		.btn-edit {
+			padding: 7px 18px;
+			background: #f1c40f;
+			border-radius: 20px;
+			color: #2c3e50;
+			font-weight: 600;
+		}
+
+		.btn-edit:hover {
+			transform: translateY(-3px);
+			box-shadow: 0 8px 20px rgba(241, 196, 15, 0.35);
+		}
+
+		.btn-payment {
+			padding: 7px 18px;
+			background: #f1c40f;
+			border-radius: 20px;
+			color: #2c3e50;
+			font-weight: 600;
+		}
+
+		.btn-payment:hover {
+			transform: translateY(-3px);
+			box-shadow: 0 8px 20px rgba(241, 196, 15, 0.35);
+		}
+
+		.btn-report {
+			padding: 7px 18px;
+			background: #f1c40f;
+			border-radius: 20px;
+			color: #2c3e50;
+			font-weight: 600;
+			font-size: 12px;
+		}
+
+		.btn-report:hover {
+			transform: translateY(-3px);
+			box-shadow: 0 8px 20px rgba(241, 196, 15, 0.35);
+		}
+
+		/* ================= VALIDATION ================= */
+		.error-msg {
+			color: #e74c3c;
+			font-size: 12px;
+			margin-top: 4px;
+			display: block;
+		}
+
+
+		/* ================= STEPS BAR ================= */
+		.steps-bar {
+			background: #eef3f8;
+			/* light red background */
+			border-bottom: 1px solid #dce3ea;
+			overflow: hidden;
+			margin-bottom: 20px;
+		}
+
+		.steps-track {
+			display: inline-flex;
+			gap: 40px;
+			padding: 10px 0;
+			white-space: nowrap;
+			animation: moveSteps 40s linear infinite;
+		}
+
+		.step {
+			font-size: 13px;
+			font-weight: 600;
+			color: #b91c1c;
+			/* red text */
+		}
+
+		.step.active {
+			color: #b91c1c;
+			/* dark red */
+			font-weight: 700;
+			padding-bottom: 2px;
+		}
+
+
+
+		.step .tick {
+			margin-left: 6px;
+			color: #15803d;
+			font-size: 14px;
+			font-weight: bold;
+		}
+
+
+		/* animation */
+		@keyframes moveSteps {
+			from {
+				transform: translateX(100%);
+			}
+
+			to {
+				transform: translateX(-100%);
+			}
+		}
+
+
+		/* ================= LOGOUT BAR ================= */
+
+		.logout-container {
+			max-width: 1100px;
+			margin: auto;
+			padding: 10px 20px;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+		}
+
+		.logout-bar {
+			max-width: 1100px;
+			margin: 10px auto;
+			padding: 5px 5px;
+			display: flex;
+			justify-content: flex-end;
+		}
+
+		.welcome-text {
+			font-size: 14px;
+			font-weight: 600;
+			color: #2c3e50;
+		}
+
+		.logout-btn {
+			background: #e74c3c;
+			color: white;
+			padding: 7px 18px;
+			border-radius: 20px;
+			font-size: 13px;
+			font-weight: 600;
+			text-decoration: none;
+			transition: all 0.3s ease;
+		}
+
+		.logout-btn:hover {
+			background: #c0392b;
+			box-shadow: 0 6px 15px rgba(231, 76, 60, 0.35);
+			transform: translateY(-2px);
+		}
+
+
+		.form-wrapper {
+			max-width: 1100px;
+			margin: 25px auto;
+			background: white;
+			padding: 25px 30px;
+			border-radius: 6px;
+			box-shadow: 0 0 10px rgba(0, 0, 0, 0.08);
+			position: relative;
+		}
+
+		h2 {
+			text-align: center;
+			margin-bottom: 25px;
+			font-size: 20px;
+		}
+
+		.row {
+			display: grid;
+			grid-template-columns: repeat(4, 1fr);
+			gap: 16px;
+		}
+
+		.form-group {
+			display: flex;
+			flex-direction: column;
+		}
+
+		.form-group.full {
+			grid-column: span 4;
+		}
+
+		.app-no {
+			grid-column: span 1;
+			/* small width */
+		}
+
+		.name-field {
+			grid-column: span 2;
+			/* medium width */
+		}
+
+
+		label {
+			font-size: 13px;
+			margin-bottom: 6px;
+			font-weight: 600;
+		}
+
+		input,
+		select {
+			padding: 9px;
+			border: 1px solid #cfd8dc;
+			border-radius: 4px;
+			font-size: 14px;
+		}
+
+		input:focus,
+		select:focus {
+			outline: none;
+			border-color: #1f3c58;
+		}
+
+		.radio-group {
+			display: flex;
+			gap: 15px;
+			margin-top: 6px;
+		}
+
+		.btn-row {
+			text-align: center;
+			margin-top: 30px;
+		}
+
+		button {
+			background: #2c3e50;
+			color: white;
+			padding: 11px 35px;
+			border: none;
+			border-radius: 4px;
+			font-size: 15px;
+			cursor: pointer;
+		}
+
+		button:hover {
+			background: #1a252f;
+		}
+
+		.section {
+			border: 1px solid #e0e0e0;
+			padding: 20px;
+			border-radius: 5px;
+			margin-bottom: 25px;
+			background: #fafafa;
+		}
+
+		.section-title {
+			font-weight: 600;
+			margin-bottom: 10px;
+			border-bottom: 1px solid #ccc;
+			padding-bottom: 5px;
+		}
+
+		.section-title span {
+			color: red;
+		}
+
+		/*Addres line*/
+
+		.address-row {
+			display: flex;
+			gap: 35px;
+			align-items: flex-start;
+		}
+
+		.address-field {
+			width: 230px;
+			display: flex;
+			flex-direction: column;
+		}
+
+		.address-field.pin {
+			width: 180px;
+		}
+
+		.inner-label {
+			font-size: 13px;
+			font-weight: 600;
+			margin-bottom: 4px;
+			display: block;
+		}
+
+		.address-field input {
+			width: 100%;
+			padding: 10px 12px;
+			font-size: 14px;
+			border: 1px solid #cfd8dc;
+			border-radius: 4px;
+		}
+
+
+		/* Readonly field – placeholder style look */
+		.readonly-field {
+			background-color: #f8fafc;
+			/* very light grey */
+			color: #94a3b8;
+			/* placeholder-like text */
+			border: 1px solid #cbd5e1;
+			cursor: not-allowed;
+			font-weight: 500;
+		}
+
+		.readonly-field:focus {
+			outline: none;
+			box-shadow: none;
+			border-color: #cbd5e1;
+		}
+
+
+		/* ===== SMALLER TOP BUTTONS ===== */
+		.btn-apply,
+		.btn-edit,
+		.btn-payment,
+		.logout-btn {
+			padding: 5px 14px;
+			/* smaller height & width */
+			font-size: 12px;
+			/* font size reduced */
+			border-radius: 16px;
+			/* thoda compact look */
+		}
+
+		/* ===== * red color  ===== */
+		label span {
+			color: red;
+		}
+
+
+		/* ===== CATEGORY SECTION ===== */
+
+		.cat-main-grid {
+			display: grid;
+			grid-template-columns: 220px 260px 1fr;
+			gap: 20px;
+			align-items: start;
+		}
+
+		.cat-left .form-group {
+			margin-bottom: 20px;
+		}
+
+		.cat-middle {
+			padding-top: 26px;
+		}
+
+		.obc-disabled {
+			opacity: 0.4;
+			pointer-events: none;
+		}
+
+		.checkbox-column {
+			display: flex;
+			flex-direction: column;
+			gap: 6px;
+			font-size: 13px;
+		}
+
+		.checkbox-column label,
+		.quota-row label {
+			display: flex;
+			align-items: center;
+			gap: 6px;
+		}
+
+		.cat-right {
+			font-size: 12.5px;
+		}
+
+		.disabled-blur {
+			opacity: 0.5;
+			pointer-events: none;
+			/* click disable */
+		}
+
+
+		.cge-text {
+			color: #1d4ed8;
+			/* exact blue */
+			line-height: 1.5;
+			margin-bottom: 10px;
+		}
+
+		.cge-text span {
+			color: red;
+			font-weight: bold;
+		}
+
+		.quota-row {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 14px;
+			font-size: 13px;
+		}
+
+		#ewsSection {
+			display: none;
+		}
+
+		#obcSubCategory {
+			display: none;
+		}
+
+
+
+		/* Required star */
+		label span {
+			color: red;
+		}
+
+
+		/* Warning text */
+		/* ===== SPECIALIZATION VERTICAL ===== */
+		.spec-vertical {
+			max-width: 520px;
+			/* govt form sarkhi width */
+		}
+
+		.spec-vertical .form-group {
+			margin-bottom: 14px;
+		}
+
+		/* red warning already used earlier */
+		.warning-text {
+			color: red;
+			font-size: 13px;
+			font-weight: 600;
+			margin-bottom: 10px;
+		}
+
+
+		/* ===== ELIGIBILITY GOVT STYLE ===== */
+		.eligibility-section {
+			font-size: 13px;
+			line-height: 1.6;
+		}
+
+		.elig-row {
+			display: flex;
+			align-items: center;
+			gap: 14px;
+			margin-bottom: 10px;
+			flex-wrap: wrap;
+		}
+
+		.elig-question {
+			margin: 0;
+			font-weight: 500;
+		}
+
+		.req {
+			color: red;
+			font-weight: bold;
+		}
+
+		.elig-row label {
+			display: flex;
+			align-items: center;
+			gap: 4px;
+			font-weight: 500;
+		}
+
+		.elig-note {
+			margin: 6px 0 14px 0;
+			font-size: 12.5px;
+			color: #1d4ed8;
+			/* govt blue */
+		}
+
+
+		/* ===== EDUCATION QUALIFICATION TABLE ===== */
+		.edu-table {
+			width: 100%;
+			border-collapse: collapse;
+			font-size: 13px;
+		}
+
+		.edu-table th,
+		.edu-table td {
+			border: 1px solid #cfcfcf;
+			padding: 6px;
+			text-align: center;
+		}
+
+		.edu-table th {
+			font-weight: 600;
+			background: #f8f8f8;
+		}
+
+		.qual-col {
+			font-weight: 600;
+			text-align: left;
+			white-space: nowrap;
+		}
+
+		.edu-table input {
+			width: 100%;
+			padding: 4px 6px;
+			border: 1px solid #000;
+			font-size: 13px;
+			box-sizing: border-box;
+		}
+
+		.edu-table input:focus {
+			outline: none;
+		}
+
+		/* ===== 10+2 SUBJECT SELECTION ===== */
+		.subj-title {
+			font-size: 16px;
+			font-weight: 600;
+			margin-bottom: 8px;
+		}
+
+		.subj-list p {
+			margin: 2px 0;
+			font-size: 13px;
+		}
+
+		.subj-options {
+			margin-left: 20px;
+			font-size: 13px;
+			line-height: 1.8;
+		}
+
+
+		.subj-options label {
+			margin-right: 14px;
+			white-space: nowrap;
+		}
+
+		.subject-row {
+			display: flex;
+			align-items: flex-start;
+			gap: 4px;
+		}
+
+		.subject-number {
+			margin-top: 2px;
+			margin-right: 2px;
+			font-size: 13px;
+		}
+
+		.subj-options {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 15px;
+		}
+
+		.subj-options label {
+			white-space: nowrap;
+		}
+
+
+		/* ===== JEE DETAILS – SMALL & ATTRACTIVE INPUTS ===== */
+		.jee-row {
+			display: flex;
+			gap: 70px;
+		}
+
+		.jee-field label {
+			font-size: 13px;
+			font-weight: 500;
+		}
+
+		.jee-field span {
+			color: red;
+		}
+
+		.jee-field input {
+			width: 40px;
+			/* 🔹 box width */
+			height: 24px;
+			/* 🔹 box height */
+			padding: 2px 6px;
+			border: 1px solid #999;
+			border-radius: 4px;
+			/* 🔹 thoda rounded */
+			font-size: 12px;
+			transition: 0.2s;
+		}
+
+		/* hover effect */
+		.jee-field input:hover {
+			border-color: #555;
+		}
+
+		/* focus effect */
+		.jee-field input:focus {
+			outline: none;
+			border-color: #1a73e8;
+			/* 🔹 blue focus */
+			box-shadow: 0 0 3px rgba(26, 115, 232, 0.5);
+		}
+
+
+		/* ===== CFEE DETAILS  ===== */
+		.exam-section {
+			background: #f8f8f8;
+			/* same light background */
+			border: 1px solid #e0e0e0;
+			border-radius: 6px;
+			padding: 18px 25px;
+			margin-bottom: 20px;
+		}
+
+
+		.exam-radio {
+			font-size: 14px;
+			margin-bottom: 15px;
+		}
+
+		.exam-row {
+			display: flex;
+			gap: 90px;
+		}
+
+		.exam-field label {
+			font-size: 13px;
+			font-weight: 500;
+			display: block;
+			margin-bottom: 4px;
+		}
+
+		.exam-field span {
+			color: red;
+		}
+
+		.exam-field input {
+			width: 40px;
+			/* ✅ as requested */
+			height: 22px;
+			padding: 2px 4px;
+			font-size: 12px;
+			border: 1px solid #777;
+			border-radius: 4px;
+		}
+
+		.exam-field input:focus {
+			outline: none;
+			border-color: #1a73e8;
+			box-shadow: 0 0 3px rgba(26, 115, 232, 0.5);
+		}
+
+		/* =================Photo & Signature Section================= */
+		.exam-section {
+			background: #ffffff;
+			border: 1px solid #e0e0e0;
+			border-radius: 6px;
+			padding: 18px 25px;
+			margin: 20px 0;
+		}
+
+
+		.upload-section {
+			border-top: 1px solid #ddd;
+			padding-top: 15px;
+			margin-top: 20px;
+		}
+
+		.upload-row {
+			display: flex;
+			justify-content: space-between;
+			align-items: flex-start;
+			margin-bottom: 25px;
+		}
+
+		.upload-instructions {
+			width: 70%;
+			font-size: 13px;
+		}
+
+		.upload-instructions h4 {
+			margin: 0 0 6px;
+			font-size: 14px;
+			color: #b00000;
+		}
+
+		.upload-instructions p {
+			margin: 3px 0;
+		}
+
+		.upload-box {
+			width: 120px;
+			text-align: center;
+		}
+
+		.upload-box img {
+			width: 100px;
+			height: auto;
+			border: 1px solid #aaa;
+			padding: 5px;
+			background: #f8f8f8;
+			cursor: pointer;
+		}
+
+		.upload-box span {
+			display: block;
+			font-size: 12px;
+			color: #1a73e8;
+			margin-top: 4px;
+			cursor: pointer;
+		}
+
+
+		/* ===== Declaration Section ===== */
+		.declaration-section {
+			margin-top: 25px;
+		}
+
+		.declaration-title {
+			font-size: 15px;
+			font-weight: 600;
+			margin-bottom: 12px;
+			color: #000;
+		}
+
+		/* Content */
+		.declaration-content {
+			font-size: 13px;
+			line-height: 1.6;
+			color: #333;
+		}
+
+		/* Checkbox line */
+		.declaration-line {
+			display: flex;
+			gap: 8px;
+			align-items: flex-start;
+			margin-bottom: 10px;
+		}
+
+		.declaration-line input {
+			margin-top: 3px;
+		}
+
+		/* Paragraphs */
+		.declaration-text {
+			margin: 6px 0 6px 22px;
+			/* align with checkbox text */
+		}
+
+		/* ================= FOOTER ================= */
+		.footer {
+			background: #1f3c58;
+			color: #cfd8dc;
+			font-size: 12px;
+			animation: footerFade 0.8s ease-in;
+		}
+
+		@keyframes footerFade {
+			from {
+				opacity: 0;
+			}
+
+			to {
+				opacity: 1;
+			}
+		}
+
+		.footer-container {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			padding: 12px 50px;
+		}
+
+		.footer h3 {
+			color: white;
+			font-size: 15px;
+			margin-bottom: 4px;
+		}
+
+		.footer-bottom {
+			background: #162b40;
+			text-align: center;
+			padding: 6px;
+			font-size: 11px;
+		}
+
+		/* ===== TOP BUTTON BAR ===== */
+		.top-btn-bar {
+			max-width: 1100px;
+			margin: 15px auto 20px;
+			/* space from steps + form */
+			padding: 0 20px;
+			display: flex;
+			justify-content: flex-end;
+		}
+
+		.right-btns {
+			display: flex;
+			gap: 12px;
+		}
+
+		/* REMOVE UNDERLINE FROM ALL BUTTON LINKS */
+		.top-btn-bar a {
+			text-decoration: none;
+		}
+
+		/* ================= RESPONSIVE ================= */
+		@media (max-width: 900px) {
+			.hero-content {
+				flex-direction: column;
+				text-align: center;
+			}
+
+			.hero {
+				height: auto;
+				padding: 60px 30px;
+			}
+
+			.hero-buttons {
+				justify-content: center;
+			}
+
+			.hero-image img {
+				width: 300px;
+				margin-top: 30px;
+			}
+
+			.footer-container {
+				flex-direction: column;
+				text-align: center;
+				gap: 20px;
+			}
+		}
+
+		/* ================= STEP BADGE ================= */
+		.step-badge {
+			position: absolute;
+			top: 14px;
+			right: 16px;
+			padding: 4px 12px;
+			font-size: 12px;
+			font-weight: 600;
+			border-radius: 20px;
+			background: #f1f5f9;
+			color: #1f3c58;
+			border: 1px solid #cfd8e3;
+			letter-spacing: 0.3px;
+			backdrop-filter: blur(4px);
+		}
+
+		/* Step 4 specific color */
+		.step-4 {
+			background: #eef3f8;
+			color: #b0bec5;
+			border-color: #d6dee8;
+		}
+	</style>
+</head>
+
+<body>
+
+	<!-- HEADER -->
+	<header class="header">
+
+		<div style="display:flex; align-items:center; gap:12px;">
+			<img src="/images/astu_logo.png" alt="ASTU Logo" class="astu-logo">
+			<div class="header-text">
+				<h2>ASSAM SCIENCE AND TECHNOLOGY UNIVERSITY</h2>
+				<p class="sub-text">
+					A State University of Government of Assam constituted by
+					"Assam Science and Technology University Act, 2009"
+				</p>
+			</div>
+		</div>
+
+		<!----<nav class="nav">
+			<a href="/apply" class="btn-apply">Application Form</a>
+			<a href="/edit" class="btn-edit">Review / Edit Form</a>
+			<a href="/payment" class="btn-payment">Online Payment</a>
+		</nav> -->
+
+	</header>
+
+	<!-- ================= STEPS BAR ================= -->
+	<div class="steps-bar">
+		<div class="steps-track">
+			<span class="step" th:classappend="${registrationDone} ? ' completed'">
+				Step 1 – Registration
+				<span th:if="${registrationDone}" class="tick">✔</span>
+			</span>
+			<span class="step" th:classappend="${loginDone} ? ' completed'">
+				Step 2 – Candidate's Login
+				<span th:if="${loginDone}" class="tick">✔</span>
+			</span>
+			<span class="step" th:classappend="${applicationDone} ? ' completed'">
+				Step 3 – Application Form
+				<span th:if="${applicationDone}" class="tick">✔</span>
+			</span>
+			<span class="step active">Step 4 – Review / Edit Form</span>
+			<span class="step">Step 5 – Online Payment</span>
+			<span class="step">Step 6 – Application Report (Acknowledgment) Print</span>
+		</div>
+	</div>
+
+
+
+	<!-- BUTTON BAR -->
+	<div class="top-btn-bar">
+		<div class="right-btns">
+			<a href="/apply" class="btn-apply">Application Form</a>
+			<a href="/edit" class="btn-edit">Review / Edit Form</a>
+			<a href="/payment" class="btn-payment">Online Payment</a>
+			<a href="/report" class="btn-report">Application Report (Acknowledgment) Print</a>
+			<a href="/" class="logout-btn">Logout</a>
+		</div>
+	</div>
+
+
+
+	<div class="form-wrapper">
+
+		<div class="step-badge step-4">Step 4</div>
+
+		<h2>Review / Edit Form</h2>
+
+		<form th:action="@{/update}" th:object="${webMaster}" method="post" enctype="multipart/form-data">
+
+			<input type="hidden" name="id" th:field="*{id}" />
+
+			<!-- ================= PERSONAL INFORMATION ================= -->
+			<div class="section">
+				<div class="section-title">Personal Information</div>
+
+				<div class="form-group app-no">
+					<label>Application No. <span>*</span></label>
+					<input type="text" name="applicationNo" id="applicationNo" th:value="${applicationNo}"
+						class="readonly-field" readonly>
+				</div>
+				<div class="form-group name-field">
+					<label>Name of the Candidate as per Certificate or Marksheet: <span>*</span></label>
+					<input type="text" placeholder="Name as per Certificate or Marksheet" th:field="*{cname}">
+					<small class="error-msg"></small>
+				</div>
+
+				<div class="row">
+					<div class="form-group">
+						<label>Father's Name <span>*</span></label>
+						<input type="text" placeholder="Father's Name" th:field="*{fathername}">
+						<small class="error-msg"></small>
+					</div>
+
+					<div class="form-group">
+						<label>Mother's Name <span>*</span></label>
+						<input type="text" placeholder="Mother's Name" th:field="*{mothername}">
+						<small class="error-msg"></small>
+					</div>
+
+					<div class="form-group">
+						<label>Date of Birth <span>*</span></label>
+						<input type="date" placeholder="DOB" th:field="*{dob}">
+						<small class="error-msg"></small>
+					</div>
+
+					<div class="form-group">
+						<label>Age on 1st July 2025 <span>*</span></label>
+						<input type="text" placeholder="Age" th:field="*{age}">
+						<small class="error-msg"></small>
+					</div>
+				</div>
+
+				<div class="row">
+
+
+					<div class="form-group">
+						<label>Gender <span>*</span></label>
+						<div class="radio-group">
+							<label><input type="radio" th:field="*{gender}" value="MALE"> Male</label>
+							<label><input type="radio" th:field="*{gender}" value="FEMALE"> Female</label>
+							<label><input type="radio" th:field="*{gender}" value="OTHER"> Other</label>
+						</div>
+						<small class="error-msg" id="genderError"></small>
+					</div>
+
+					<div class="form-group">
+						<label>Permanent Resident of Assam <span>*</span></label>
+						<div class="radio-group">
+							<label><input type="radio" th:field="*{per_resident}" value="YES"> YES</label>
+							<label><input type="radio" th:field="*{per_resident}" value="NO"> NO</label>
+						</div>
+						<small class="error-msg" id="residentError"></small>
+					</div>
+
+
+				</div>
+			</div>
+
+
+			<!-- ================= ADDRESS INFORMATION ================= -->
+			<div class="section">
+				<div class="section-title">Address for Communication</div>
+
+				<label class="section-label">Address Line <span>*</span></label>
+
+				<div class="address-row">
+
+					<div class="address-field">
+						<input type="text" th:field="*{addressLine1}" placeholder="Address line no.1">
+						<span class="error-msg"></span>
+					</div>
+
+					<div class="address-field">
+						<input type="text" th:field="*{addressLine2}" placeholder="Address line no.2">
+					</div>
+
+					<div class="address-field">
+						<input type="text" th:field="*{addressLine3}" placeholder="Address line no.3">
+					</div>
+
+					<div class="address-field pin">
+						<input type="text" th:field="*{pincode}" placeholder="Pin Code" maxlength="6">
+						<span class="error-msg"></span>
+					</div>
+
+				</div>
+
+
+
+				<div class="row">
+					<div class="form-group">
+						<label>City <span>*</span></label>
+						<input type="text" th:field="*{city}" placeholder="City">
+						<span class="error-msg"></span>
+					</div>
+
+					<div class="form-group">
+						<label>District <span>*</span></label>
+						<input type="text" th:field="*{district}" placeholder="District">
+						<span class="error-msg"></span>
+					</div>
+
+					<div class="form-group">
+						<label>State <span>*</span></label>
+						<select th:field="*{state}" required>
+							<option value="">Select</option>
+							<option value="01-ANDAMAN AND NICOBAR ISLANDS">01-ANDAMAN AND NICOBAR ISLANDS</option>
+							<option value="02-ANDHRA PRADESH">02-ANDHRA PRADESH</option>
+							<option value="03-ARUNACHAL PRADESH">03-ARUNACHAL PRADESH</option>
+							<option value="04-ASSAM">04-ASSAM</option>
+							<option value="05-BIHAR">05-BIHAR</option>
+							<option value="06-CHANDIGARH">06-CHANDIGARH</option>
+							<option value="07-CHHATTISGARH">07-CHHATTISGARH</option>
+							<option value="08-DADRA AND NAGAR HAVELI">08-DADRA AND NAGAR HAVELI</option>
+							<option value="09-DAMAN AND DIU">09-DAMAN AND DIU</option>
+							<option value="10-NATIONAL CAPITAL TERRITORY OF DELHI">10-NATIONAL CAPITAL TERRITORY OF
+								DELHI</option>
+							<option value="11-GOA">11-GOA</option>
+							<option value="12-GUJARAT">12-GUJARAT</option>
+							<option value="13-HARYANA">13-HARYANA</option>
+							<option value="14-HIMACHAL PRADESH">14-HIMACHAL PRADESH</option>
+							<option value="15-JAMMU AND KASHMIR">15-JAMMU AND KASHMIR</option>
+							<option value="16-JHARKHAND">16-JHARKHAND</option>
+							<option value="17-KARNATAKA">17-KARNATAKA</option>
+							<option value="18-KERALA">18-KERALA</option>
+							<option value="19-LAKSHADWEEP">19-LAKSHADWEEP</option>
+							<option value="20-MADHYA PRADESH">20-MADHYA PRADESH</option>
+							<option value="21-MAHARASHTRA">21-MAHARASHTRA</option>
+							<option value="22-MANIPUR">22-MANIPUR</option>
+							<option value="23-MEGHALAYA">23-MEGHALAYA</option>
+							<option value="24-MIZORAM">24-MIZORAM</option>
+							<option value="25-NAGALAND">25-NAGALAND</option>
+							<option value="26-ORISSA">26-ORISSA</option>
+							<option value="27-PUDUCHERRY">27-PUDUCHERRY</option>
+							<option value="28-PUNJAB">28-PUNJAB</option>
+							<option value="29-RAJASTHAN">29-RAJASTHAN</option>
+							<option value="30-SIKKIM">30-SIKKIM</option>
+							<option value="31-TAMIL NADU">31-TAMIL NADU</option>
+							<option value="32-TRIPURA">32-TRIPURA</option>
+							<option value="33-UTTAR PRADESH">33-UTTAR PRADESH</option>
+							<option value="34-UTTARAKHAND">34-UTTARAKHAND</option>
+							<option value="35-WEST BENGAL">35-WEST BENGAL</option>
+							<option value="36-TELANGANA">36-TELANGANA</option>
+						</select>
+						<span class="error-msg"></span>
+					</div>
+
+					<div class="form-group">
+						<label>Nationality : <span>*</span></label>
+						<select th:field="*{nationality}">
+							<option value="">Select</option>
+							<option value="Indian">Indian</option>
+							<option value="Other">Other</option>
+						</select>
+						<span class="error-msg"></span>
+					</div>
+
+					<div class="form-group">
+						<label>STD Code : <span>*</span></label>
+						<input type="text" th:field="*{STD_code}" placeholder="STD Code">
+						<span class="error-msg"></span>
+					</div>
+
+					<div class="form-group">
+						<label>Tel. No.: <span>*</span></label>
+						<input type="text" th:field="*{telephone_no}" placeholder="Telephone No.">
+						<span class="error-msg"></span>
+					</div>
+
+					<div class="form-group">
+						<label>Mobile No. <span>*</span></label>
+						<input type="text" name="mobile" th:value="${mobile}" class="readonly-field" readonly>
+					</div>
+
+					<div class="form-group">
+						<label>Email ID <span>*</span></label>
+						<input type="email" name="email" th:value="${email}" class="readonly-field" readonly>
+					</div>
+
+				</div>
+
+			</div>
+
+			<!-- ================= CATEGORY & PREFERENCE ================= -->
+			<div class="section">
+				<div class="section-title">Category</div>
+
+				<div class="cat-main-grid">
+
+					<!-- LEFT : CATEGORY + EWS -->
+					<div class="cat-left">
+
+						<div class="form-group">
+							<label>Category : <span>*</span></label>
+							<select th:field="*{category}">
+								<option value="">[SELECT]</option>
+								<option value="UNRESERVED">1 - UNRESERVED</option>
+								<option value="SC">2 - SC</option>
+								<option value="STP">3 - STP</option>
+								<option value="STH">4 - STH</option>
+								<option value="OBC/MOBC [NON-CREAMY LAYER(NCL)]">5 - OBC/MOBC [NON-CREAMY LAYER(NCL)]
+								</option>
+							</select>
+							<span class="error-msg"></span>
+						</div>
+
+
+						<!-- EWS (initially hidden) -->
+						<div class="form-group" id="ewsSection" style="display:none;">
+							<label>EWS : <span>*</span></label>
+							<select th:field="*{ews}">
+								<option value="">[SELECT]</option>
+								<option value="YES">YES</option>
+								<option value="NO">NO</option>
+							</select>
+							<span class="error-msg"></span>
+						</div>
+
+					</div>
+
+					<!-- MIDDLE : SUB CATEGORY -->
+					<div class="cat-middle" id="obcSubCategory" style="display:none;">
+						<div class="checkbox-column" id="obcCategory">
+							<label><input type="checkbox" name="obc_sub_category" value="Moran [NCL]" th:checked="${webMaster.obc_sub_category != null
+								   and #strings.contains(webMaster.obc_sub_category,'Moran [NCL]')}">Moran
+								[NCL]</label>
+							<label><input type="checkbox" name="obc_sub_category" value="Motak [NCL]" th:checked="${webMaster.obc_sub_category != null
+								   and #strings.contains(webMaster.obc_sub_category,'Motak [NCL]')}">Motak
+								[NCL]</label>
+							<label><input type="checkbox" name="obc_sub_category" value="Koch-Rajbanshi [NCL]"
+									th:checked="${webMaster.obc_sub_category != null
+								   and #strings.contains(webMaster.obc_sub_category,'Koch-Rajbanshi [NCL]')}">Koch-Rajbanshi
+								[NCL]</label>
+							<label><input type="checkbox" name="obc_sub_category" value="Tai-Ahom [NCL]" th:checked="${webMaster.obc_sub_category != null
+								   and #strings.contains(webMaster.obc_sub_category,'Tai-Ahom [NCL]')}">Tai-Ahom
+								[NCL]</label>
+							<label><input type="checkbox" name="obc_sub_category" value="Chutia [NCL]" th:checked="${webMaster.obc_sub_category != null
+								   and #strings.contains(webMaster.obc_sub_category,'Chutia [NCL]')}">Chutia
+								[NCL]</label>
+							<label><input type="checkbox" name="obc_sub_category" value="TGLE [NCL]" th:checked="${webMaster.obc_sub_category != null
+								   and #strings.contains(webMaster.obc_sub_category,'TGLE [NCL]')}">TGLE
+								[NCL]</label>
+							<label><input type="checkbox" name="obc_sub_category" value="ExTG [NCL]" th:checked="${webMaster.obc_sub_category != null
+								   and #strings.contains(webMaster.obc_sub_category,'ExTG [NCL]')}">ExTG
+								[NCL]</label>
+							<label><input type="checkbox" name="obc_sub_category" id="obcNone" value="NONE" th:checked="${webMaster.obc_sub_category != null
+								   and #strings.contains(webMaster.obc_sub_category,'NONE')}">NONE</label>
+						</div>
+						<span class="error-msg" id="obcError"></span>
+					</div>
+
+					<!-- RIGHT : CGE TEXT + QUOTA -->
+					<div class="cat-right">
+
+						<p class="cge-text">
+							<span>*</span>
+							<b>CGE (Central Government Employees) Quota:</b>
+							Son/Daughter of employees of Central Government and of Central
+							Government Public Sector undertaking (CGE) serving in the State
+							who are not permanent residents of Assam but are posted in Assam
+							for less than twenty years preceding the last date fixed for
+							submitting Applications. Can apply under CGE Quota.
+						</p>
+
+						<div class="cat-right">
+							<div class="quota-row" id="cgequota">
+								<label><input type="checkbox" name="cge_quota" value="FFE" th:checked="${webMaster.cge_quota != null 
+								 and #strings.contains(webMaster.cge_quota,'FFE')}">FFE</label>
+								<label><input type="checkbox" name="cge_quota" value="EXD" th:checked="${webMaster.cge_quota != null 
+								  and #strings.contains(webMaster.cge_quota,'EXD')}">EXD</label>
+								<label><input type="checkbox" name="cge_quota" value="CGE" th:checked="${webMaster.cge_quota != null 
+								   and #strings.contains(webMaster.cge_quota,'CGE')}">CGE</label>
+								<label><input type="checkbox" name="cge_quota" value="NCC" th:checked="${webMaster.cge_quota != null 
+								    and #strings.contains(webMaster.cge_quota,'NCC')}">NCC</label>
+								<label><input type="checkbox" name="cge_quota" value="SPT" th:checked="${webMaster.cge_quota != null 
+									 and #strings.contains(webMaster.cge_quota,'SPT')}">SPT</label>
+								<label><input type="checkbox" name="cge_quota" value="PH" th:checked="${webMaster.cge_quota != null 
+									  and #strings.contains(webMaster.cge_quota,'PH')}">PH</label>
+								<label><input type="checkbox" name="cge_quota" value="NONE" th:checked="${webMaster.cge_quota != null 
+									   and #strings.contains(webMaster.cge_quota,'NONE')}" id="noneQuota">NONE</label>
+							</div>
+							<span class="error-msg" id="quotaError"></span>
+						</div>
+
+					</div>
+
+				</div>
+			</div>
+
+
+			<!-- Specialization Details -->
+			<div class="section">
+				<div class="section-title">Specialization Details</div>
+				<!-- Warning -->
+				<p class="warning-text">Duplicate Specialization is not allowed</p>
+
+				<div class="spec-vertical">
+
+					<div class="form-group">
+						<label>Specialization Preference 01 <span>*</span></label>
+						<select th:field="*{specialization_pref1}" class="spec-select">
+							<option value="">[SELECT]</option>
+							<option
+								value="B.Tech in Computer Science and Engineering (Artificial Intelligence and Machine Learning)">
+								B.Tech in Computer Science and Engineering (Artificial Intelligence and Machine
+								Learning)</option>
+							<option value="B.Tech in Computer Science and Engineering (Artificial Intelligence)">B.Tech
+								in Computer Science and Engineering (Artificial Intelligence)
+							</option>
+							<option value="B.Tech in Computer Science and Engineering (Cyber Security)">B.Tech in
+								Computer Science and Engineering (Cyber Security)</option>
+							<option value="B.Tech in Computer Science and Engineering (Data Science)">B.Tech in Computer
+								Science and Engineering (Data Science)</option>
+							<option value="B.Tech in Computer Science and Engineering (Internet of Things)">B.Tech in
+								Computer Science and Engineering (Internet of Things)</option>
+						</select>
+						<small class="error-msg"></small>
+					</div>
+
+					<div class="form-group">
+						<label>Specialization Preference 02 <span>*</span></label>
+						<select th:field="*{specialization_pref2}" class="spec-select">
+							<option value="">[SELECT]</option>
+							<option
+								value="B.Tech in Computer Science and Engineering (Artificial Intelligence and Machine Learning">
+								B.Tech in Computer Science and Engineering (Artificial Intelligence and Machine
+								Learning)</option>
+							<option value="B.Tech in Computer Science and Engineering (Artificial Intelligence)">B.Tech
+								in Computer Science and Engineering (Artificial Intelligence)</option>
+							<option value="B.Tech in Computer Science and Engineering (Cyber Security)">B.Tech in
+								Computer Science and Engineering (Cyber Security)</option>
+							<option value="B.Tech in Computer Science and Engineering (Data Science)">B.Tech in Computer
+								Science and Engineering (Data Science)</option>
+							<option value="B.Tech in Computer Science and Engineering (Internet of Things)">B.Tech in
+								Computer Science and Engineering (Internet of Things)</option>
+						</select>
+						<small class="error-msg"></small>
+					</div>
+
+					<div class="form-group">
+						<label>Specialization Preference 03 <span>*</span></label>
+						<select th:field="*{specialization_pref3}" class="spec-select">
+							<option value="">[SELECT]</option>
+							<option
+								value="B.Tech in Computer Science and Engineering (Artificial Intelligence and Machine Learning">
+								B.Tech in Computer Science and Engineering (Artificial Intelligence and Machine
+								Learning)</option>
+							<option value="B.Tech in Computer Science and Engineering (Artificial Intelligence)">B.Tech
+								in Computer Science and Engineering (Artificial Intelligence)</option>
+							<option value="B.Tech in Computer Science and Engineering (Cyber Security)">B.Tech in
+								Computer Science and Engineering (Cyber Security)</option>
+							<option value="B.Tech in Computer Science and Engineering (Data Science)">B.Tech in Computer
+								Science and Engineering (Data Science)</option>
+							<option value="B.Tech in Computer Science and Engineering (Internet of Things)">B.Tech in
+								Computer Science and Engineering (Internet of Things)</option>
+						</select>
+						<small class="error-msg"></small>
+					</div>
+
+					<div class="form-group">
+						<label>Specialization Preference 04 <span>*</span></label>
+						<select th:field="*{specialization_pref4}" class="spec-select">
+							<option value="">[SELECT]</option>
+							<option
+								value="B.Tech in Computer Science and Engineering (Artificial Intelligence and Machine Learning">
+								B.Tech in Computer Science and Engineering (Artificial Intelligence and Machine
+								Learning)</option>
+							<option value="B.Tech in Computer Science and Engineering (Artificial Intelligence)">B.Tech
+								in Computer Science and Engineering (Artificial Intelligence)</option>
+							<option value="B.Tech in Computer Science and Engineering (Cyber Security)">B.Tech in
+								Computer Science and Engineering (Cyber Security)</option>
+							<option value="B.Tech in Computer Science and Engineering (Data Science)">B.Tech in Computer
+								Science and Engineering (Data Science)</option>
+							<option value="B.Tech in Computer Science and Engineering (Internet of Things)">B.Tech in
+								Computer Science and Engineering (Internet of Things)</option>
+						</select>
+						<small class="error-msg"></small>
+					</div>
+
+					<div class="form-group">
+						<label>Specialization Preference 05 <span>*</span></label>
+						<select th:field="*{specialization_pref5}" class="spec-select">
+							<option value="">[SELECT]</option>
+							<option
+								value="B.Tech in Computer Science and Engineering (Artificial Intelligence and Machine Learning">
+								B.Tech in Computer Science and Engineering (Artificial Intelligence and Machine
+								Learning)</option>
+							<option value="B.Tech in Computer Science and Engineering (Artificial Intelligence)">B.Tech
+								in Computer Science and Engineering (Artificial Intelligence)</option>
+							<option value="B.Tech in Computer Science and Engineering (Cyber Security)">B.Tech in
+								Computer Science and Engineering (Cyber Security)</option>
+							<option value="B.Tech in Computer Science and Engineering (Data Science)">B.Tech in Computer
+								Science and Engineering (Data Science)</option>
+							<option value="B.Tech in Computer Science and Engineering (Internet of Things)">B.Tech in
+								Computer Science and Engineering (Internet of Things)</option>
+						</select>
+						<small class="error-msg"></small>
+					</div>
+
+				</div>
+			</div>
+
+			<!-- ================= ELIGIBILITY DETAILS ================= -->
+			<div class="section eligibility-section">
+
+				<!-- SCTE -->
+				<div class="elig-row">
+					<p class="elig-question">
+						Are you Diploma holder in Engineering under State Council for Technical Education (SCTE) Assam?
+						<span class="req">*</span>
+					</p>
+
+					<label><input type="radio" th:field="*{diploma_holder_scte}" value="YES">YES</label>
+					<label><input type="radio" th:field="*{diploma_holder_scte}" value="NO">NO</label>
+					<small class="error-msg" id="scteError"></small>
+				</div>
+
+				<p class="elig-note">
+					Note - Diploma Holders in Engineering under State Council for Technical Education (SCTE),
+					Assam, is equivalent to Class XII (Science) pass for seeking admission.
+				</p>
+
+				<!-- Degree -->
+				<div class="elig-row">
+					<p class="elig-question">
+						Are You Degree Holder (B.Sc)? <span class="req">*</span>
+					</p>
+
+					<label><input type="radio" th:field="*{degree}" value="YES">YES</label>
+					<label><input type="radio" th:field="*{degree}" value="NO">NO</label>
+					<small class="error-msg" id="degreeError"></small>
+				</div>
+
+				<!-- AHSEC -->
+				<div class="elig-row">
+					<p class="elig-question">
+						Have you studied from Class-VII to X in Government School under SEBA and
+						Class XI and XII in State Government School/College/Provincialised colleges
+						under AHSEC ? (Govt. letter No. eFile No. 418252/1, dated 12-12-2023) <span class="req">*</span>
+					</p>
+
+					<label><input type="radio" th:field="*{ahsec}" value="YES">YES</label>
+					<label><input type="radio" th:field="*{ahsec}" value="NO">NO</label>
+					<small class="error-msg" id="ahsecError"></small>
+				</div>
+
+			</div>
+
+
+			<!-- ================= EDUCATION QUALIFICATIONS ================= -->
+			<div class="section">
+
+				<div class="section-title">Education Qualifications : <span class="req">*</span></div>
+
+				<table class="edu-table">
+					<thead>
+						<tr>
+							<th>Qualification</th>
+							<th>Name Of the Institute</th>
+							<th>Board</th>
+							<th>Subject</th>
+							<th>Year of passing</th>
+							<th>Marks Obtained</th>
+							<th>Marks Max</th>
+							<th>Percentage</th>
+						</tr>
+					</thead>
+
+					<tbody>
+						<tr>
+							<td class="qual-col">HSLC (10th)</td>
+							<td><input type="text" th:field="*{hslc_institute}"></td>
+							<td><input type="text" th:field="*{hslc_board}"></td>
+							<td><input type="text" th:field="*{hslc_subject}"></td>
+							<td><input type="text" th:field="*{hslc_passing_year}" maxlength="4"></td>
+							<td><input type="text" th:field="*{hslc_marks_obtained}"></td>
+							<td><input type="text" th:field="*{hslc_max_marks}"></td>
+							<td><input type="text" th:field="*{hslc_percentage}" readonly></td>
+						</tr>
+
+						<tr>
+							<td class="qual-col">HS (10+2)</td>
+							<td><input type="text" th:field="*{hs_institute}"></td>
+							<td><input type="text" th:field="*{hs_board}"></td>
+							<td><input type="text" th:field="*{hs_subjects}"></td>
+							<td><input type="text" th:field="*{hs_passing_year}" maxlength="4"></td>
+							<td><input type="text" th:field="*{hs_marks_obtained}"></td>
+							<td><input type="text" th:field="*{hs_max_marks}"></td>
+							<td><input type="text" th:field="*{hs_percentage}" readonly></td>
+						</tr>
+					</tbody>
+				</table>
+				<small class="error-msg" id="educationError"></small>
+
+			</div>
+
+			<!-- ================= SELECT SUBJECTS OF 10+2 ================= -->
+			<div class="section">
+
+				<p class="subj-title">Select Subjects of 10+2 :- <span class="req">*</span></p>
+
+				<div class="subj-list">
+					<p>1. Physics</p>
+					<p>2. Mathematics</p>
+					<div class="subject-row">
+						<span class="subject-number">3.</span>
+
+						<div class="subj-options">
+							<label><input type="radio" th:field="*{hs_subject}" value="Chemistry">Chemistry</label>
+							<label><input type="radio" th:field="*{hs_subject}" value="Computer Science">Computer
+								Science</label>
+							<label><input type="radio" th:field="*{hs_subject}" value="Electronics">Electronics</label>
+							<label><input type="radio" th:field="*{hs_subject}"
+									value="Instrumentation Technology">Instrumentation Technology</label>
+							<label><input type="radio" th:field="*{hs_subject}" value="Biology">Biology</label>
+							<label><input type="radio" th:field="*{hs_subject}"
+									value="Informatics practices">Informatics practices</label>
+							<label><input type="radio" th:field="*{hs_subject}"
+									value="Bio-technology">Bio-technology</label>
+							<label><input type="radio" th:field="*{hs_subject}"
+									value="Technical Vocational subject">Technical
+								Vocational subject</label>
+							<label><input type="radio" th:field="*{hs_subject}" value="Agriculture">Agriculture</label>
+							<label><input type="radio" th:field="*{hs_subject}" value="Engineering Graphics">Engineering
+								Graphics</label>
+							<label><input type="radio" th:field="*{hs_subject}" value="Business Studies">Business
+								Studies</label>
+							<label><input type="radio" th:field="*{hs_subject}"
+									value="Entrepreneurship">Entrepreneurship</label>
+						</div>
+					</div>
+				</div>
+				<small class="error-msg" id="hsSubjectError"></small>
+
+			</div>
+
+
+			<!-- ================= JEE DETAILS SECTION ================= -->
+			<div class="section jee-section">
+
+				<p class="jee-question">
+					Are You JEE Rank Holder? <span class="req">*</span>
+					<label><input type="radio" th:field="*{jeeHolder}" value="YES">YES</label>
+					<label><input type="radio" th:field="*{jeeHolder}" value="NO">NO</label>
+					<small class="error-msg" id="jeeHolderError"></small>
+				</p>
+
+				<div class="jee-row" id="jeeDetails">
+					<div class="jee-field">
+						<label>Enter Your JEE Rank <span>*</span></label><br>
+						<input type="text" th:field="*{jeeRank}">
+						<small class="error-msg" id="jeeRankError"></small>
+					</div>
+
+					<div class="jee-field">
+						<label>Enter Your JEE Score <span>*</span></label><br>
+						<input type="text" th:field="*{jeeScore}">
+						<small class="error-msg" id="jeeScoreError"></small>
+					</div>
+
+					<div class="jee-field">
+						<label>Enter Your JEE Application No. <span>*</span></label><br>
+						<input type="text" th:field="*{jeeAppNo}">
+						<small class="error-msg" id="jeeAppError"></small>
+					</div>
+				</div>
+			</div>
+
+			<!-- ================= CEE DETAILS SECTION ================= -->
+			<div class="exam-section">
+
+				<div class="exam-radio">
+					<label>Are You CEE Rank Holder? <span>*</span></label>
+					<input type="radio" th:field="*{ceeHolder}" value="YES">YES
+					<input type="radio" th:field="*{ceeHolder}" value="NO">NO
+					<small class="error-msg" id="ceeHolderError"></small>
+				</div>
+
+				<div class="exam-row" id="ceeDetails">
+					<div class="exam-field">
+						<label>Enter Your CEE Rank <span>*</span></label>
+						<input type="text" th:field="*{ceeRank}">
+						<small class="error-msg" id="ceeRankError"></small>
+					</div>
+
+					<div class="exam-field">
+						<label>Enter Your CEE Score <span>*</span></label>
+						<input type="text" th:field="*{ceeScore}">
+						<small class="error-msg" id="ceeScoreError"></small>
+					</div>
+
+					<div class="exam-field">
+						<label>Enter Your CEE Application No. <span>*</span></label>
+						<input type="text" th:field="*{ceeAppNo}">
+						<small class="error-msg" id="ceeAppError"></small>
+					</div>
+				</div>
+			</div>
+
+
+			<!-- =================Photo & Signature Section================= -->
+			<div class="exam-section">
+
+				<div class="upload-section">
+
+					<!-- Photograph -->
+					<div class="upload-row">
+						<div class="upload-instructions">
+							<h4>Instruction For Photograph:</h4>
+							<p>=&gt; Size of photograph must be less than 35 kb.</p>
+							<p>=&gt; Height of photograph must be between 250 pixel and 320 pixel.</p>
+							<p>=&gt; width of photograph must be between 150 pixel and 220 pixel.</p>
+						</div>
+
+						<div class="upload-box">
+							<label>
+								<img th:if="${webMaster.photo != null}"
+									th:src="@{'/uploads/photos/' + ${webMaster.photo}}" width="120">
+
+								<span>Click here</span>
+								<input type="file" name="photo" hidden>
+								<small class="error-msg" id="photoError"></small>
+							</label>
+						</div>
+					</div>
+
+					<!-- Signature -->
+					<div class="upload-row">
+						<div class="upload-instructions">
+							<h4>Instruction For Signature:</h4>
+							<p>=&gt; Size of signature must be less than 30 kb.</p>
+							<p>=&gt; Height of signature must be between 100 pixel and 180 pixel.</p>
+							<p>=&gt; width of signature must be between 150 pixel and 220 pixel.</p>
+						</div>
+
+						<div class="upload-box">
+							<label>
+								<img th:if="${webMaster.signature != null}"
+									th:src="@{'/uploads/signatures/' + ${webMaster.signature}}" width="120">
+								<span>Click here</span>
+								<input type="file" name="signature" hidden>
+								<small class="error-msg" id="signatureError"></small>
+							</label>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Declaration -->
+			<div class="exam-section declaration-section">
+
+				<h3 class="declaration-title">Candidate's Declaration:</h3>
+
+				<div class="declaration-content">
+
+					<label class="declaration-line">
+						<input type="checkbox" th:field="*{declaration}" value="Declaration">
+						I declare that the entries in the Online Application Form have been filled up and the
+						entries made are correct as per my documents and to the best of my knowledge and belief.
+						I have verified my eligibility criteria from information brochure. I fulfilled the
+						conditions with the same.
+					</label>
+
+					<p class="declaration-text">
+						I agree that if any statement is proved to be false then the Authority shall have the
+						right to take legal action against me for submitting false information or statement.
+					</p>
+
+					<p class="declaration-text">
+						I further declare that there is no allegation of misconduct against me and I have never
+						been convicted for any offence involving moral turpitude.
+					</p>
+
+					<p class="declaration-text">
+						I undertake to pay the fees as per fees structure mentioned in the Information Brochure
+						page no. 18.
+					</p>
+
+				</div>
+				<small class="error-msg" id="declarationError"></small>
+
+			</div>
+
+
+
+			<div class="btn-row">
+				<button type="submit">Update & Continue</button>
+			</div>
+
+		</form>
+	</div>
+
+
+	<!-- FOOTER -->
+	<footer class="footer">
+		<div class="footer-container">
+
+			<div>
+				<h3>ASSAM SCIENCE AND TECHNOLOGY UNIVERSITY</h3>
+				<p>A State University of Government of Assam constituted by "Assam Science and Technology University
+					Act, 2009"</p>
+			</div>
+
+			<div>
+				<p>Tetelia Road, Near Assam Engineering<br>College, Jalukbari, Guwahati, Assam 781013</p>
+				<p>📞 Reception: 03612732002 , 8811079300</p>
+				<p>📞 Controller of Examinations :+918135847031</p>
+				<p>📧 registrar@astu.ac.in</p>
+			</div>
+
+		</div>
+
+		<div class="footer-bottom">
+			ASTU @ 2025. All right reserved.
+		</div>
+	</footer>
+
+
+	<!--Unreserved EWS Category-->
+	<script>
+		document.addEventListener("DOMContentLoaded", function () {
+			const categorySelect = document.querySelector("select[name='category']");
+			const ewsSection = document.getElementById("ewsSection");
+
+			function toggleEws() {
+				if (categorySelect.value === "UNRESERVED") {
+					ewsSection.style.display = "block";
+				} else {
+					ewsSection.style.display = "none";
+					// optional: reset EWS value
+					const ewsSelect = ewsSection.querySelector("select");
+					if (ewsSelect) ewsSelect.value = "";
+				}
+			}
+
+			// 🔁 on change
+			categorySelect.addEventListener("change", toggleEws);
+
+			// 🔁 on edit page load (VERY IMPORTANT)
+			toggleEws();
+		});
+	</script>
+
+
+
+	<!-- OBC Middle Category -->
+	<script>
+		document.addEventListener("DOMContentLoaded", function () {
+
+			const categorySelect = document.getElementById("category");
+			const obcSubCategory = document.getElementById("obcSubCategory");
+			const middleCheckboxes = obcSubCategory.querySelectorAll("input[type='checkbox']");
+
+			const noneCheckbox = document.getElementById("obcNone");
+			const otherCheckboxes = obcSubCategory.querySelectorAll(
+				'input[name="obc_sub_category"]:not(#obcNone)'
+			);
+
+			// Disable function
+			function disableobcSubCategory() {
+				obcSubCategory.style.display = "block";     // visible
+				obcSubCategory.style.opacity = "0.4";       // grey look
+				obcSubCategory.style.pointerEvents = "none"; // disable click
+
+				middleCheckboxes.forEach(cb => cb.checked = false);
+			}
+
+			// Enable function
+			function enableobcSubCategory() {
+				obcSubCategory.style.display = "block";
+				obcSubCategory.style.opacity = "1";
+				obcSubCategory.style.pointerEvents = "auto";
+			}
+
+			// Page load la default disable
+			disableobcSubCategory();
+
+			// Category change zala ki
+			categorySelect.addEventListener("change", function () {
+
+				if (this.value.includes("OBC")) {
+					enableobcSubCategory();
+				} else {
+					disableobcSubCategory();
+				}
+
+			});
+
+			// ==================NONE checkbox logic================== 
+
+			noneCheckbox.addEventListener("change", function () {
+
+				if (this.checked) {
+					// NONE selected
+					otherCheckboxes.forEach(cb => {
+						cb.checked = false;
+						cb.disabled = true;
+						cb.parentElement.classList.add("obc-disabled");
+					});
+				} else {
+					// NONE unselected
+					otherCheckboxes.forEach(cb => {
+						cb.disabled = false;
+						cb.parentElement.classList.remove("obc-disabled");
+					});
+				}
+
+			});
+		});
+	</script>
+
+
+	<!-- Specialization Hide preference -->
+	<script>
+		document.addEventListener("DOMContentLoaded", function () {
+
+			const selects = document.querySelectorAll(".spec-select");
+
+			function updateOptions() {
+
+				// Collect all selected values
+				const selectedValues = Array.from(selects)
+					.map(select => select.value)
+					.filter(val => val !== "[SELECT]" && val !== "");
+
+				// Update options in each dropdown
+				selects.forEach(currentSelect => {
+
+					Array.from(currentSelect.options).forEach(option => {
+
+						if (
+							selectedValues.includes(option.value) &&
+							option.value !== currentSelect.value
+						) {
+							option.disabled = true;   // blur / disable
+						} else {
+							option.disabled = false;  // enable
+						}
+
+					});
+
+				});
+			}
+
+			// change event
+			selects.forEach(select => {
+				select.addEventListener("change", updateOptions);
+			});
+
+		});
+	</script>
+
+	<!--CGE QUOTA NONE-->
+	<script>
+		document.addEventListener("DOMContentLoaded", function () {
+
+			const noneCheckbox = document.getElementById("noneQuota");
+			const allCheckboxes = document.querySelectorAll(
+				'input[name="cge_quota"]:not(#noneQuota)'
+			);
+
+			noneCheckbox.addEventListener("change", function () {
+
+				if (this.checked) {
+					// NONE selected
+					allCheckboxes.forEach(cb => {
+						cb.checked = false;          // unselect
+						cb.disabled = true;          // disable
+						cb.parentElement.classList.add("disabled-blur"); // blur
+					});
+				} else {
+					// NONE unselected
+					allCheckboxes.forEach(cb => {
+						cb.disabled = false;         // enable
+						cb.parentElement.classList.remove("disabled-blur"); // remove blur
+					});
+				}
+
+			});
+
+		});
+	</script>
+
+	<!-- FFE / NCC NONE logic -->
+	<script>
+		document.addEventListener("DOMContentLoaded", function () {
+
+			const noneCheckbox = document.getElementById("ffeNone");
+			const otherCheckboxes = document.querySelectorAll(
+				'input[name="ffe_quota"]:not(#ffeNone)'
+			);
+
+			noneCheckbox.addEventListener("change", function () {
+
+				if (this.checked) {
+					otherCheckboxes.forEach(cb => {
+						cb.checked = false;
+						cb.disabled = true;
+						cb.parentElement.classList.add("disabled-blur");
+					});
+				} else {
+					otherCheckboxes.forEach(cb => {
+						cb.disabled = false;
+						cb.parentElement.classList.remove("disabled-blur");
+					});
+				}
+
+			});
+
+		});
+	</script>
+
+
+	<!--Auto Percentage Calculate-->
+	<script>
+		function calculatePercentage(obtainedName, maxName, percentName) {
+
+			const obtained = document.querySelector(`input[name="${obtainedName}"]`);
+			const max = document.querySelector(`input[name="${maxName}"]`);
+			const percent = document.querySelector(`input[name="${percentName}"]`);
+
+			function calculate() {
+				let obt = parseFloat(obtained.value);
+				let maxm = parseFloat(max.value);
+
+				if (!isNaN(obt) && !isNaN(maxm) && maxm > 0) {
+					let percentage = (obt / maxm) * 100;
+					percent.value = percentage.toFixed(2); // 2 decimal places
+				} else {
+					percent.value = "";
+				}
+			}
+
+			obtained.addEventListener("input", calculate);
+			max.addEventListener("input", calculate);
+		}
+
+		// ===== CALL FUNCTION FOR EACH ROW =====
+		calculatePercentage("hslc_marks_obtained", "hslc_max_marks", "hslc_percentage");
+		calculatePercentage("hs_marks_obtained", "hs_max_marks", "hs_percentage");
+
+	</script>
+
+
+	<!--OBC sub category and CGEQuata None hide show -->
+	<script>
+		document.addEventListener("DOMContentLoaded", function () {
+
+			/* ===== NONE CHECKBOX LOGIC : OBC ===== */
+			const obcNone = document.getElementById("obcNone");
+
+			if (obcNone) {
+				obcNone.addEventListener("change", function () {
+					if (this.checked) {
+						document.querySelectorAll('input[name="obc_sub_category"]').forEach(cb => {
+							if (cb !== this) cb.checked = false;
+						});
+					}
+				});
+			}
+
+			/* ===== NONE CHECKBOX LOGIC : CGE QUOTA ===== */
+			const noneQuota = document.getElementById("noneQuota");
+
+			if (noneQuota) {
+				noneQuota.addEventListener("change", function () {
+					if (this.checked) {
+						document.querySelectorAll('input[name="cge_quota"]').forEach(cb => {
+							if (cb !== this) cb.checked = false;
+						});
+					}
+				});
+			}
+
+		});
+	</script>
+
+
+	<!--===== JEE & CEE HIDE SHOW =====-->
+	<script>
+		document.addEventListener("DOMContentLoaded", function () {
+
+			/* ========= JEE ========= */
+			const jeeRadios = document.querySelectorAll('input[name="jeeHolder"]');
+			const jeeDetails = document.getElementById("jeeDetails");
+
+			function toggleJee() {
+				const selected = document.querySelector('input[name="jeeHolder"]:checked');
+				if (selected && selected.value === "YES") {
+					jeeDetails.style.display = "flex";
+				} else {
+					jeeDetails.style.display = "none";
+					jeeDetails.querySelectorAll("input").forEach(i => i.value = "");
+				}
+			}
+
+			jeeRadios.forEach(r => r.addEventListener("change", toggleJee));
+			toggleJee(); // 🔥 edit page support
+
+
+			/* ========= CEE ========= */
+			const ceeRadios = document.querySelectorAll('input[name="ceeHolder"]');
+			const ceeDetails = document.getElementById("ceeDetails");
+
+			function toggleCee() {
+				const selected = document.querySelector('input[name="ceeHolder"]:checked');
+				if (selected && selected.value === "YES") {
+					ceeDetails.style.display = "flex";
+				} else {
+					ceeDetails.style.display = "none";
+					ceeDetails.querySelectorAll("input").forEach(i => i.value = "");
+				}
+			}
+
+			ceeRadios.forEach(r => r.addEventListener("change", toggleCee));
+			toggleCee(); // 🔥 edit page support
+
+		});
+	</script>
+
+
+
+	<!--CGE NONE HIE SHOW-->
+	<script>
+		document.addEventListener("DOMContentLoaded", function () {
+
+			const noneCheckbox = document.getElementById("noneQuota");
+
+			if (!noneCheckbox) return; // safety
+
+			const otherCheckboxes = document.querySelectorAll(
+				'#cgequota input[name="cge_quota"]:not(#noneQuota)'
+			);
+
+			function applyNoneLogic() {
+				if (noneCheckbox.checked) {
+					otherCheckboxes.forEach(cb => {
+						cb.checked = false;
+						cb.disabled = true;
+						cb.parentElement.classList.add("disabled-blur");
+					});
+				} else {
+					otherCheckboxes.forEach(cb => {
+						cb.disabled = false;
+						cb.parentElement.classList.remove("disabled-blur");
+					});
+				}
+			}
+
+			// page load (FOR EDIT FORM important)
+			applyNoneLogic();
+
+			// change event
+			noneCheckbox.addEventListener("change", applyNoneLogic);
+
+		});
+	</script>
+
+
+</body>
+
+</html>
